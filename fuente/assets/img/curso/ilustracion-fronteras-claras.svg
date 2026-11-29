@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Un tablero con tres zonas separadas, cada una encerrada por una frontera. Dentro de la primera hay solo círculos unidos entre sí; dentro de la segunda, solo cuadrados; dentro de la tercera, solo triángulos. Ninguna línea cruza de una zona a otra. Una persona, a la derecha, traza con un marcador la frontera de la tercera zona, que es amarilla.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u02-ddd · introducción (cuerpo, después del segundo párrafo)
+       Concepto (DI, «Introducción», segundo párrafo: «Posteriormente, se profundizará en Domain-Driven Design…»):
+       «fundamentales para establecer fronteras claras, organizar las responsabilidades y mantener la coherencia
+       de los modelos».
+       Las zonas son esquemáticas y sin nombre: no dibuja el mapa de contextos de Andes Travel (Figura 1, 01_fig),
+       ni relaciones entre zonas, ni la cadena del diseño de datos (Figura 2, 02_fig). Guion en insumos/ILUSTRACIONES.md.
+       Único amarillo: la frontera que se está trazando. Sin texto. -->
+  <defs>
+    <linearGradient id="ilu-fronteras-claras-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-fronteras-claras-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-fronteras-claras-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-fronteras-claras-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-fronteras-claras-fondo)"/>
+    <circle cx="530" cy="190" r="230" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ El tablero ══ -->
+    <rect x="70" y="30" width="920" height="340" rx="12" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-fronteras-claras-sombra)"/>
+
+    <!-- ══ Primera zona: su frontera, sus responsabilidades (círculos) y su modelo (las uniones) ══ -->
+    <rect x="108" y="74" width="250" height="252" rx="46" fill="#F5F8FB" stroke="#00417B" stroke-width="4"/>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" opacity=".55">
+      <line x1="176" y1="136" x2="286" y2="150"/>
+      <line x1="286" y1="150" x2="238" y2="216"/>
+      <line x1="238" y1="216" x2="180" y2="268"/>
+      <line x1="238" y1="216" x2="298" y2="272"/>
+    </g>
+    <g fill="#3A93D0">
+      <circle cx="176" cy="136" r="17"/>
+      <circle cx="286" cy="150" r="17"/>
+      <circle cx="238" cy="216" r="17"/>
+      <circle cx="180" cy="268" r="17"/>
+      <circle cx="298" cy="272" r="17"/>
+    </g>
+
+    <!-- ══ Segunda zona: cuadrados ══ -->
+    <rect x="388" y="96" width="250" height="208" rx="46" fill="#F5F8FB" stroke="#00417B" stroke-width="4"/>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" opacity=".55">
+      <line x1="452" y1="156" x2="514" y2="200"/>
+      <line x1="574" y1="150" x2="514" y2="200"/>
+      <line x1="514" y1="200" x2="466" y2="250"/>
+      <line x1="514" y1="200" x2="576" y2="248"/>
+    </g>
+    <g fill="#00417B">
+      <rect x="436" y="140" width="32" height="32" rx="6"/>
+      <rect x="558" y="134" width="32" height="32" rx="6"/>
+      <rect x="498" y="184" width="32" height="32" rx="6"/>
+      <rect x="450" y="234" width="32" height="32" rx="6"/>
+      <rect x="560" y="232" width="32" height="32" rx="6"/>
+    </g>
+
+    <!-- ══ Tercera zona: triángulos. Su frontera es la que se está trazando: ÚNICO AMARILLO ══ -->
+    <rect x="670" y="66" width="280" height="268" rx="46" fill="#F5F8FB" stroke="#F0B443" stroke-width="9"/>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" opacity=".55">
+      <line x1="738" y1="134" x2="806" y2="200"/>
+      <line x1="866" y1="128" x2="806" y2="200"/>
+      <line x1="806" y1="200" x2="742" y2="272"/>
+      <line x1="806" y1="200" x2="872" y2="270"/>
+    </g>
+    <g fill="#1C4578">
+      <path d="M738 113L759 149H717Z"/>
+      <path d="M866 107L887 143H845Z"/>
+      <path d="M806 179L827 215H785Z"/>
+      <path d="M742 251L763 287H721Z"/>
+      <path d="M872 249L893 285H851Z"/>
+    </g>
+
+    <!-- ══ Quien diseña: traza la frontera con un marcador ══ -->
+    <circle cx="1090" cy="206" r="24" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M1066 204A24 24 0 0 1 1112 192Q1096 200 1066 204Z" fill="#1C4578"/>
+    <path d="M1054 400V270Q1054 236 1090 236Q1126 236 1126 270V400Z" fill="#1C4578"/>
+    <path d="M1064 262L1006 222" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+    <!-- el marcador, con la punta sobre la frontera -->
+    <path d="M1008 224L962 204" stroke="#132B41" stroke-width="8" stroke-linecap="round"/>
+    <path d="M962 204L952 200" stroke="#F0B443" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,581 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título: el del DI, con el numeral en el eyebrow (INSTITUCION §2) y su
+             cursiva. Sin lead: este DI no trae propósito del tema (como gov-u01-irp; arquitecto, 2026-11-25). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title"><em>Domain-Driven Design</em> (DDD)</h1>
+      </header>
+
+      <p data-reveal>Conviene volver a la frase que el gerente de tecnología de Andes Travel dejó caer casi como una anécdota: la palabra «reserva» significa cosas distintas según quién la pronuncie. Un modelador con formación relacional suele interpretar eso como un problema de normalización y responde construyendo una tabla RESERVA con todos los atributos que cada área reclama, más una columna de estado que intenta representar los cuatro ciclos de vida a la vez. <em>Domain-Driven Design</em> propone exactamente lo contrario, y en esa inversión está el contenido de este tema.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-29). Concepto: primer párrafo del tema, «la palabra «reserva» significa cosas distintas según quién la pronuncie»; los cuatro globos, de la fila «Reserva» de la Tabla 3;
+           va después del párrafo que ilustra. EDITORIAL · el pie y el texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-una-palabra-cuatro-significados.svg" alt="Cuatro personas, una por cada área, detrás de una mesa larga. En el centro de la mesa, un letrero amarillo con la palabra «reserva». Cada persona la pronuncia y en su globo aparece una cosa distinta: una etiqueta de tarifa con una marca de confirmación, un asiento con un punto de recojo, un comprobante y un expediente con una señal de incidente." />
+        <figcaption>La misma palabra, «reserva», significa una cosa distinta según quién la pronuncie.</figcaption>
+      </figure>
+
+      <section class="ua-seccion" id="tema2-1" data-reveal>
+        <h2 class="ua-seccion__titulo">2.1 <em>Bounded contexts</em> y <em>ubiquitous language</em></h2>
+      </section>
+
+      <!-- Etiquetas en línea del Word sin rótulo de componente («Nota sobre vigencia.», «Buena práctica.», «Para tener
+           en cuenta.», «Error frecuente.», «Criterio de aceptación.», «Ejercicio desarrollado.», «Profundización
+           conceptual.», «Ejemplo contextualizado.», «Idea clave.»): párrafo con su negrilla, sin recuadro (arquitecto,
+           2026-11-25, como gov-u01-irp). Solo va en recuadro lo que el Word rotula «Bloque destacado». -->
+      <p data-reveal><strong><em>Domain-Driven Design</em></strong> ―diseño guiado por el dominio, en adelante DDD― es un enfoque de desarrollo de <em>software</em> para dominios complejos que se resume en tres compromisos: concentrar el esfuerzo en el dominio central del negocio, construir el modelo en colaboración con las personas que conocen ese dominio, y hablar un lenguaje ubicuo dentro de un contexto explícitamente delimitado (Evans, 2015).</p>
+      <p data-reveal><strong>Nota sobre vigencia.</strong> La antigüedad de esta fuente se justifica por partida doble: la obra original de Evans (2003) figura como bibliografía obligatoria del sílabo por ser fundacional, y la referencia de patrones de 2015, publicada por el propio autor bajo licencia Creative Commons, recoge las precisiones que él mismo introdujo una década después.</p>
+      <p data-reveal>El <strong>lenguaje ubicuo</strong> ―<em>ubiquitous language</em>― es el conjunto de términos, acordado entre el equipo técnico y las personas expertas del negocio, que se usa de manera consistente en las conversaciones, en los documentos y, de manera decisiva, en el código. Su función no es documental sino diagnóstica: cuando el lenguaje del negocio y el del código difieren, cada conversación entre ambos mundos requiere una traducción mental que nadie escribe y que se pierde con la rotación del personal.</p>
+
+      <!-- Banner · fondo oscuro (catálogo); la parte en negrilla del Word es la que se enciende -->
+      <div class="ova-banner" data-reveal>
+        <p class="ova-banner__frase">La palabra «ubicuo» no significa universal: significa <strong>presente en todas partes dentro de un contexto</strong>.</p>
+      </div>
+
+      <p data-reveal>En Andes Travel, el área de operaciones llama «salida» a la ejecución efectiva de un <em>tour</em> en una fecha concreta, con su bus, su guía y su lista de pasajeros; si en el código esa noción se llama TourInstance, cada discusión entre el jefe de operaciones y el desarrollador pasará por un diccionario informal que solo existe en la cabeza de quien lleva más tiempo en la empresa.</p>
+      <p data-reveal>El <strong>contexto delimitado</strong> ―<em>bounded context</em>― es la frontera explícita dentro de la cual un modelo determinado y su lenguaje son consistentes y aplicables. Fuera de esa frontera, los mismos términos pueden significar otra cosa, y eso no constituye un error a corregir sino un hecho del negocio a reconocer. Un contexto delimitado se define por tres elementos que deben quedar escritos.</p>
+
+      <!-- Tarjetas conectadas - oscura (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota para el agente del Word
+           (maletín, libro con marcador, grupo de personas). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres elementos que definen un contexto delimitado</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--conectadas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:briefcase-outline"></iconify-icon></div>
+            <h4><strong>Capacidad del negocio</strong></h4>
+            <p>Qué capacidad del negocio abarca el contexto.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon></div>
+            <h4><strong>Términos y significados</strong></h4>
+            <p>Qué términos usa y con qué significado dentro de su frontera.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:account-group-outline"></iconify-icon></div>
+            <h4><strong>Equipo responsable</strong></h4>
+            <p>Qué equipo responde por él.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La mejor manera de entender por qué esto importa es analizarlo en el caso. La siguiente tabla recoge el significado de cuatro términos en los cuatro contextos que conviven hoy dentro del mismo sistema de Andes Travel.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 3, cinco columnas: en celular se desliza (KIT-012). Nota y Fuente sin cursiva (ova:extras). -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 3</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Un mismo término, cuatro significados: análisis lingüístico del caso Andes Travel Perú S.A.C.</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Término</strong></th><th><strong>Contexto de Ventas</strong></th><th><strong>Contexto de Operación de Servicios</strong></th><th><strong>Contexto de Facturación</strong></th><th><strong>Contexto de Postventa</strong></th></tr></thead>
+          <tbody>
+            <tr><td>Reserva</td><td>Intención de compra con tarifa aplicada y estado de confirmación</td><td>Cupo comprometido en una salida concreta, con asiento y punto de recojo</td><td>Hecho generador del comprobante, con base imponible y tipo de documento</td><td>Expediente que agrupa un incidente y sus actuaciones</td></tr>
+            <tr><td>Pasajero</td><td>Contacto que decide y paga; puede no viajar</td><td>Persona que ocupa un asiento y requiere lista de embarque</td><td>Titular del comprobante, identificado por documento y condición tributaria</td><td>Reclamante, con historial de casos previos</td></tr>
+            <tr><td><em>Tour</em></td><td>Producto comercializable con tarifa por canal y vigencia</td><td>Salida programada con recursos asignados y cupo finito</td><td>Concepto facturable con tratamiento tributario definido</td><td>Servicio sobre el cual se evalúa el incumplimiento</td></tr>
+            <tr><td>Cancelación</td><td>Anulación de la intención, con política de penalidad comercial</td><td>Liberación de cupo y reasignación de recursos</td><td>Emisión de nota de crédito y ajuste del periodo</td><td>Causa raíz que origina el caso y determina la compensación</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Ninguna de las cuatro columnas es más correcta que las otras. La tabla no describe un problema de terminología sino la estructura real del negocio, y es el insumo principal para trazar las fronteras entre contextos.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Evans (2015) y del caso didáctico de la asignatura.</p>
+      </figure>
+
+      <p data-reveal>Este ejercicio, que puede realizarse en una sesión de dos horas con las jefaturas involucradas, suele ser el hallazgo más productivo de todo el proceso de modelado. Cuando una palabra requiere cuatro definiciones, la organización le está indicando dónde están sus fronteras.</p>
+      <p data-reveal>Conviene precisar cómo se conduce el trabajo de descubrimiento del lenguaje, porque de él depende todo lo demás y suele improvisarse. La sesión productiva tiene cuatro momentos.</p>
+
+      <!-- Pestañas - línea (catálogo): «Pestaña N» no se muestra. Sin «Título del contenido:» en el Word: el panel no
+           lleva título. Sin «Vincular imagen» en ninguna pestaña: la pieza pone un icono al lado del texto (como
+           gov-u03-aca). Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cuatro momentos de una sesión de descubrimiento del lenguaje</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Preparación</strong></button>
+          <button class="ova-tabs__btn"><strong>Recorrido del proceso</strong></button>
+          <button class="ova-tabs__btn"><strong>Confrontación</strong></button>
+          <button class="ova-tabs__btn"><strong>Cierre</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Reúna a personas que conozcan el trabajo real de cada área ―no únicamente a las jefaturas― y traiga material concreto: pantallas actuales, reportes, formularios y un puñado de casos reales recientes, que evitan que la conversación derive hacia generalidades.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:clipboard-list-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Pida que le narren un caso de principio a fin y anote los sustantivos y los verbos exactamente como los pronuncian, sin traducirlos al vocabulario técnico. Cada vez que alguien use una palabra que otro no emplearía, márquela.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:map-marker-path"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Presente las palabras marcadas y pida a cada área que las defina. Allí aparecen las cuatro definiciones de «reserva» de la Tabla 3, y allí también aparece la resistencia: alguien propondrá unificar.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:forum-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Resista la propuesta de unificar y registre las definiciones múltiples con el nombre del área que las sostiene, porque ese registro es el primer borrador del mapa de contextos.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:flag-checkered"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Buena práctica. </strong>Un detalle de conducción que ahorra semanas: cuando dos áreas discuten sobre el significado de un término, no arbitre. La discusión misma es el hallazgo, y lo que debe obtenerse de ella no es un ganador sino la frontera.</p>
+      <p data-reveal>El producto de esa sesión es un <strong>glosario por contexto</strong>. Cada entrada registra el término tal como lo usa el negocio, su definición en una frase, el contexto en el que esa definición rige, un ejemplo concreto tomado de un caso real y, cuando corresponda, la advertencia de que el mismo término significa otra cosa en otro contexto, con la referencia cruzada. Ese glosario se mantiene junto al código del contexto y se usa como criterio de nombramiento: si una clase, una tabla o un evento no puede nombrarse con un término del glosario, o bien falta una entrada o bien el elemento no pertenece a ese contexto.</p>
+      <p data-reveal>La experiencia agrega un criterio que rara vez aparece en los manuales: preste atención especial a los <strong>adjetivos y prefijos</strong> que el negocio adosa a un sustantivo ―«reserva provisional», «reserva de grupo», «reserva corporativa»―, porque cuando un término necesita un calificativo permanente para ser comprendido suele estar ocultando un concepto distinto que merece nombre propio. En Andes Travel, lo que el canal mayorista llamaba «reserva provisional» resultó ser un concepto con reglas, vigencia y ciclo de vida propios: un bloqueo. Nombrarlo correctamente simplificó el modelo y eliminó tres estados de la entidad original.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo): «Importante», azul. Icono de la Nota para el agente (signo de admiración). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>Un contexto delimitado (<em>bounded context</em>) no es lo mismo que un microservicio. El contexto delimitado pertenece al espacio del problema y del modelo: establece una frontera explícita de significado dentro de la cual los términos, las reglas de negocio y las relaciones mantienen una interpretación coherente. El microservicio, en cambio, pertenece al espacio de la solución y del despliegue: es una unidad de <em>software</em> que puede desarrollarse, desplegarse y evolucionar de manera independiente. Un contexto delimitado puede implementarse como un módulo dentro de un monolito modular, como un servicio o mediante varios servicios coherentes con su modelo. Asimismo, una misma unidad desplegable puede alojar varios contextos delimitados, siempre que se mantengan fronteras explícitas, lenguajes ubicuos y contratos bien definidos. Lo que debe evitarse es mezclar modelos incompatibles sin mecanismos de traducción, porque esto introduce ambigüedades en el código y dificulta la evolución del sistema. Por tanto, la regla práctica consiste en delimitar primero los contextos según las reglas y los significados del negocio y decidir después las unidades de despliegue, considerando los requisitos de escalabilidad, autonomía y mantenibilidad.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Conviene introducir aquí una distinción que ordena la conversación con la gerencia, porque permite decidir dónde invertir el esfuerzo de modelado. DDD diferencia, dentro del dominio de una organización, tres tipos de subdominio.</p>
+
+      <!-- Tarjetas con icono - izquierda (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota para el agente
+           (diamante, manos sosteniendo un engranaje, carrito de compras). EDITORIAL · el icono mdi concreto; el de
+           «Subdominios de soporte» es un engranaje solo, decorativo (arquitecto, 2026-11-29). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres tipos de subdominio</strong></h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:diamond-outline"></iconify-icon></div>
+            <h4><strong>Dominio central</strong></h4>
+            <p>El <em>core domain</em> es aquello que distingue a la empresa de su competencia y donde el modelado cuidadoso rinde más. En Andes Travel, la tarificación por canal y la gestión de cupos, porque de ahí sale el margen.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:cog-outline"></iconify-icon></div>
+            <h4><strong>Subdominios de soporte</strong></h4>
+            <p>Son necesarios para operar, pero no diferencian a la empresa. El expediente de postventa es un ejemplo.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:cart-outline"></iconify-icon></div>
+            <h4><strong>Subdominios genéricos</strong></h4>
+            <p>Son problemas resueltos por el mercado, donde lo razonable es comprar o integrar en lugar de construir: la autenticación, el envío de notificaciones o la contabilidad general.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La consecuencia práctica de esta clasificación es presupuestaria: el esfuerzo de modelado profundo se concentra en el dominio central; en los genéricos, la decisión correcta suele ser no modelar.</p>
+      <p data-reveal>Delimitados los contextos, queda gobernar sus relaciones. El instrumento es el <strong>mapa de contextos</strong> ―<em>context map</em>―, una representación explícita de qué contextos existen, quién depende de quién y bajo qué tipo de relación. Los tipos de relación no son arbitrarios: DDD ofrece un catálogo de patrones que conviene conocer porque cada uno implica un acuerdo organizativo distinto.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 4. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 4</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Patrones de relación entre contextos delimitados y su aplicación en el caso</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Patrón</strong></th><th><strong>En qué consiste</strong></th><th><strong>Cuándo conviene</strong></th><th><strong>Aplicación en Andes Travel</strong></th></tr></thead>
+          <tbody>
+            <tr><td>Núcleo compartido</td><td>Dos contextos comparten un subconjunto reducido del modelo y del código</td><td>Equipos con coordinación estrecha y compromiso de cambio conjunto</td><td>Identificadores y tipos de moneda compartidos entre Ventas y Facturación</td></tr>
+            <tr><td>Cliente-proveedor</td><td>El contexto aguas abajo influye en la planificación del contexto aguas arriba</td><td>Existe relación jerárquica o contractual entre los equipos</td><td>Operación de Servicios como cliente de Ventas: negocia qué datos necesita en el evento</td></tr>
+            <tr><td>Conformista</td><td>El contexto aguas abajo adopta el modelo del aguas arriba sin negociarlo</td><td>El aguas arriba no tiene incentivo para adaptarse y su modelo es aceptable</td><td>Contexto de Autenticación provisto por un proveedor externo</td></tr>
+            <tr><td>Capa anticorrupción</td><td>El contexto aguas abajo traduce el modelo externo al propio en una capa dedicada</td><td>El modelo externo es ajeno, inestable o impuesto, y contaminaría el dominio</td><td>Integración con los servicios de identidad y tributarios del Estado</td></tr>
+            <tr><td>Servicio de <em>host</em> abierto</td><td>El contexto aguas arriba publica un protocolo de integración para múltiples consumidores</td><td>Varios consumidores necesitan lo mismo y no conviene negociar con cada uno</td><td>Contexto de Ventas expone el catálogo de productos al canal mayorista</td></tr>
+            <tr><td>Lenguaje publicado</td><td>Se define un formato documentado y estable de intercambio, independiente de los modelos internos</td><td>La integración cruza organizaciones o debe perdurar años</td><td>Formato del comprobante electrónico exigido por la administración tributaria</td></tr>
+            <tr><td>Caminos separados</td><td>Se renuncia a integrar y cada contexto resuelve por su cuenta</td><td>La integración cuesta más de lo que aporta</td><td>Herramienta de encuestas de satisfacción, sin conexión con el sistema</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Los patrones describen simultáneamente una relación técnica y un acuerdo entre equipos; elegir uno sin el acuerdo organizativo correspondiente produce integraciones que se degradan con rapidez.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Evans (2015) y Vernon (2013).</p>
+      </figure>
+
+      <p data-reveal>Conviene detenerse en la <strong>capa anticorrupción</strong>, porque en el contexto peruano es probablemente el patrón de mayor aplicación inmediata. Las organizaciones de este país integran de manera creciente con servicios del Estado: la Plataforma de Interoperabilidad del Estado, administrada por la Secretaría de Gobierno y Transformación Digital, es una infraestructura que permite el intercambio electrónico de información entre entidades y es utilizada por centenares de entidades del Poder Ejecutivo y de los gobiernos regionales y locales (Perú, Presidencia del Consejo de Ministros, s. f.). Sus servicios tienen modelos de datos propios, definidos por la entidad que los publica.</p>
+      <p data-reveal>Ese modelo externo no debe filtrarse al dominio de su sistema: si la estructura de respuesta de un servicio de identidad aparece dentro de sus entidades de negocio, cualquier cambio del proveedor obligará a modificar el núcleo. La capa anticorrupción existe justamente para absorber ese golpe, traduciendo el modelo ajeno al propio en un único lugar identificable. Para integrar todo lo anterior, la Figura 1 sintetiza el mapa de contextos de Andes Travel y el tipo de relación que gobierna cada frontera.</p>
+
+      <!-- Imagen con leyenda (catálogo) · DESVIACIÓN DEL DI: el Word rotula «Figura», que no está en el catálogo; va como
+           Imagen con leyenda (arquitecto, 2026-11-29; como las figuras de gov-u01-irp). La figura se pone tal como
+           llegó. Texto alternativo literal de Accesibilidad_imagenes.docx. «Leyenda:» no se muestra; Nota y Fuente
+           visibles en el pie, sin cursiva (ova:extras). DISEÑO: en celular conserva 720 px y se desliza
+           (ova-figura--desliza, ova:extras). -->
+      <figure class="ova-figura ova-figura--plana ova-figura--desliza" data-reveal>
+        <div class="ova-figura__hero">
+          <img src="assets/img/curso/01_fig_arquitecturaeingenieriadesoftware.webp"
+               alt="Mapa de contextos de Andes Travel con Ventas como dominio central, relacionado con canal mayorista, identidad, operación de servicios, postventa y facturación. Incluye flujos de eventos, relaciones cliente-proveedor, capas anticorrupción y conexiones con los servicios tributarios del Estado." />
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Figura 1.</strong> <em>Mapa de contextos delimitados del sistema de Andes Travel Perú S.A.C.</em>
+          <p class="ova-figura__nota"><strong>Nota.</strong> Los recuadros representan contextos delimitados y no unidades de despliegue; un mismo contexto puede implementarse como módulo o como servicio.</p>
+          <p class="ova-figura__nota"><strong>Fuente:</strong> elaboración propia a partir de Evans (2015) y Vernon (2013).</p>
+        </figcaption>
+      </figure>
+
+      <!-- P1 de ERRORES-ORIGEN-2026-11-29: va literal (arquitecto). En el Word está dentro de un control de contenido. -->
+      <p data-reveal>Mapa de contextos. Las flechas de dependencia van del consumidor al proveedor: Operación → Ventas, Facturación → Ventas y Canal Mayorista → Ventas. La relación de Ventas con los dos primeros es cliente-proveedor; hacia el canal ofrece un servicio de <em>host</em> abierto. Postventa recibe hechos de Ventas: se representa ese flujo con una línea de otro tipo, identificada como flujo de eventos, y no como patrón de relación. Entre Operación y Postventa se plantea caminos separados solo si no necesitan intercambiar información en este alcance. Facturación depende del servicio tributario y traduce su lenguaje publicado mediante una capa anticorrupción. Ventas protege su modelo frente a Identidad mediante una capa anticorrupción; no se etiqueta esta misma decisión como adopción conformista. Los recuadros representan contextos, no despliegues.</p>
+      <p data-reveal><strong>Profundización conceptual.</strong> La frontera de un <em>bounded context</em> debe poder defenderse por una combinación de señales semánticas, reglas de negocio y responsabilidades de información. El despliegue puede coincidir con esa frontera, pero no la define. Esta distinción evita convertir el mapa de contextos en un diagrama de microservicios y permite validar primero el modelo antes de decidir la distribución física.</p>
+      <p data-reveal>Queda por responder la pregunta procedimental: ¿cómo se traza una frontera? No existe un algoritmo, pero sí un conjunto de señales que la experiencia profesional ha decantado y que conviene aplicar en este orden.</p>
+
+      <!-- Imagen con puntos interactivos (hotspots) (catálogo) · 01_inf del diseñador. Cada punto va sobre su número
+           dibujado («Punto N», «Elemento:» y «Texto emergente:» no se muestran). Texto alternativo literal de
+           Accesibilidad_imagenes.docx. Llamado: «Instrucción:» del Word. DISEÑO: la caja crece mientras un globo está
+           abierto hacia abajo (ova-hotspots--crece, ova:extras, como en gov-u01-irp). Coordenadas medidas sobre el PNG
+           (1600 × 727): se confirman en la captura. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cinco señales para trazar la frontera de un contexto</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Pase el cursor sobre cada punto para conocer su contenido.</p>
+      <div class="ova-hotspots ova-hotspots--figura ova-hotspots--crece" data-reveal>
+        <div class="ova-hotspots__img">
+          <img src="assets/img/curso/01_inf_arquitecturaeingenieriadesoftware.webp" alt="Infografía de cinco señales para identificar los límites de un contexto en arquitectura de software: lingüística, invariantes, cadencia de cambio, organizativa y datos, organizadas alrededor de un símbolo central de análisis." />
+          <div class="ova-hotspot" style="left:50%; top:35.6%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">1</div><div class="ova-hotspot__tooltip"><strong>Señal lingüística</strong> Allí donde un término cambia de significado, hay una frontera.</div></div>
+          <div class="ova-hotspot" style="left:61.8%; top:52.5%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">2</div><div class="ova-hotspot__tooltip"><strong>Señal de invariantes</strong> Las reglas que deben cumplirse siempre juntas pertenecen al mismo contexto. «Una salida no puede exceder el cupo del bus» y «una factura no puede emitirse sin base imponible» no tienen relación alguna y no deben convivir.</div></div>
+          <div class="ova-hotspot" style="left:59.1%; top:82.9%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">3</div><div class="ova-hotspot__tooltip"><strong>Señal de cadencia de cambio</strong> Si dos partes del sistema se modifican siempre por razones distintas y en momentos distintos, la frontera entre ellas es real.</div></div>
+          <div class="ova-hotspot" style="left:40.8%; top:82.9%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">4</div><div class="ova-hotspot__tooltip"><strong>Señal organizativa</strong> Un contexto debería poder ser responsabilidad de un equipo; si requiere tres, probablemente son tres contextos.</div></div>
+          <div class="ova-hotspot" style="left:38.3%; top:52.3%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">5</div><div class="ova-hotspot__tooltip"><strong>Señal de datos</strong> Identifique qué información se consulta junta en una misma decisión del negocio.</div></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Para tener en cuenta. </strong>Al trazar fronteras, tenga en cuenta una asimetría que conviene explicitar con el equipo: <strong>es más barato unir dos contextos que separar uno mal trazado</strong>. Si usted delimita de más, terminará fusionando dos módulos, operación que se resuelve en días. Si delimita de menos y encierra dos modelos dentro de la misma frontera, descubrirá el error meses después, cuando las dos reglas ya estén entrelazadas en el mismo código y la separación exija reescribir. Por eso, ante la duda entre una frontera y dos, la decisión prudente en un dominio que usted conoce poco es dejar la frontera dibujada como módulo interno ―barata de mantener, barata de fusionar― y esperar a que el comportamiento del sistema confirme o descarte la separación.</p>
+      <p data-reveal><strong>Error frecuente.</strong> En el modelado de dominios es frecuente encontrar el <strong>modelo canónico único</strong>: el intento de construir una sola definición de las entidades centrales ―cliente, producto, reserva― que sirva a todas las áreas de la organización.</p>
+
+      <!-- Lista numerada con cuadro (catálogo): el número lo pone la pieza. -->
+      <ol class="ova-numerada ova-numerada--cuadro" data-reveal>
+        <li><span><strong>Por qué ocurre. </strong>Por una razón comprensible: la formación en bases de datos relacionales enseña a eliminar la redundancia, y dos definiciones del mismo concepto se perciben como redundancia.</span></li>
+        <li><span><strong>Consecuencias. </strong>La entidad acumula atributos opcionales que solo interesan a un área, los estados se multiplican para representar ciclos de vida incompatibles, cada cambio requiere la aprobación de todas las áreas y, con el tiempo, nadie se atreve a tocarla.</span></li>
+        <li><span><strong>Cómo se detecta. </strong>Contando cuántos atributos de la entidad central quedan vacíos en un registro típico y cuántas áreas deben validar un cambio en ella.</span></li>
+        <li><span><strong>Cómo se corrige. </strong>Aceptando la multiplicidad: un modelo por contexto, con traducción explícita entre ellos y con la propiedad de cada dato asignada a un contexto único.</span></li>
+      </ol>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Un contexto delimitado está correctamente definido solo si cumple estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Tiene un nombre que pertenece al lenguaje del negocio y no al vocabulario técnico.</li>
+        <li>Cuenta con un glosario propio en el que cada término tiene un único significado dentro de la frontera.</li>
+        <li>Puede enunciarse en una frase la capacidad de negocio que abarca, sin conjunciones que unan capacidades separables.</li>
+        <li>Toda invariante que debe cumplirse de manera inmediata queda dentro de la frontera.</li>
+        <li>Figura en el mapa de contextos con un patrón de relación declarado hacia cada contexto con el que intercambia información.</li>
+        <li>Existe un equipo identificable responsable de él.</li>
+      </ul>
+
+      <p data-reveal>Si el segundo criterio no se cumple ―si un término tiene dos significados dentro del mismo contexto―, la frontera está mal trazada y contiene dos contextos.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio convierte una diferencia de significado detectada en el lenguaje del negocio en una frontera de modelado. Usted practicará cómo justificar contextos sin caer en el modelo canónico único y cómo hacer explícita la relación entre los modelos que deben colaborar.</p>
+
+      <!-- Slider de pasos (catálogo): «Paso N:» no se muestra (el número lo pone la pieza). Sin imágenes: el texto va a
+           todo el ancho. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Delimite dos <em>bounded contexts</em> a partir del lenguaje del negocio</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> En Andes Travel, «reserva» significa una intención comercial confirmada en Ventas, mientras que en Operación representa un cupo comprometido para una salida concreta. Facturación usa el término para identificar el hecho que genera un comprobante.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Registre las tres definiciones</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Identifique qué preservar</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Proponga las fronteras</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Determine qué se traduce</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Elija el patrón de relación</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active"><div class="ova-tabs__media"><div>
+              <h4><strong>Registre las tres definiciones</strong></h4>
+              <p>En Ventas, Reserva expresa un compromiso comercial; en Operación, CompromisoDeCupo representa asientos reservados en una salida; en Facturación, el término nombra el hecho que genera un comprobante.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Identifique qué preservar</strong></h4>
+              <p>Cada equipo necesita conservar su propio significado y su ciclo de vida. No comparta una entidad con ambos ciclos de vida.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Proponga las fronteras</strong></h4>
+              <p>Modele primero Ventas y Operación como contextos distintos. Facturación constituye un tercer ámbito candidato: mantenga su significado y traduzca la información que necesita para el comprobante.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Determine qué se traduce</strong></h4>
+              <p>Operación negocia con Ventas un contrato que traduce reservaId, salidaId y cantidadAsientos. La reserva queda pendiente hasta que Operación confirme el cupo mediante su autoridad local.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Elija el patrón de relación</strong></h4>
+              <p>Justifique por qué el patrón elegido evita un modelo canónico único y quién es responsable de cada modelo. El ejercicio desarrolla las dos primeras fronteras; la tercera se registra sin imponer un despliegue.</p>
+            </div></div></div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Cada contexto tiene un lenguaje consistente internamente, la frontera se justifica por diferencias semánticas y la relación entre contextos explicita qué modelo se traduce y quién es responsable.</p>
+      <p data-reveal>Con los contextos delimitados, el trabajo de modelado se traslada al interior de cada uno. Allí aparece la pregunta que determinará el esquema de datos: dentro de esta frontera, ¿qué conjuntos de objetos deben permanecer consistentes en todo momento y cuáles pueden desacoplarse? Esa es la pregunta que responden los agregados.</p>
+
+      <section class="ua-seccion" id="tema2-2" data-reveal>
+        <h2 class="ua-seccion__titulo">2.2 <em>Aggregates</em> y entidades de dominio</h2>
+      </section>
+
+      <p data-reveal>Dentro de un contexto delimitado, DDD ofrece un vocabulario preciso para nombrar los elementos del modelo. Conviene usarlo con rigor, porque cada término implica una decisión distinta sobre identidad, ciclo de vida y persistencia.</p>
+
+      <!-- Comparativo (catálogo), neutro. El disco «VS» es de la pieza. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Entidad y objeto de valor</strong></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Entidad</strong></span>
+          <p>Objeto definido por su identidad y no por sus atributos: mantiene un hilo de continuidad a lo largo del tiempo, aunque todo lo demás cambie. Una reserva sigue siendo la misma reserva después de que el pasajero cambie de fecha, de <em>tour</em> y de acompañantes.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Objeto de valor</strong></span>
+          <p>Se define por sus atributos, carece de identidad propia y es inmutable: un importe con su moneda, un rango de fechas, un documento de identidad con su tipo, un punto de recojo con su dirección y hora.</p>
+        </div>
+      </div>
+
+      <p data-reveal>La distinción no es académica: las entidades exigen identificador, control de versión y seguimiento de cambios; los objetos de valor se reemplazan completos y pueden compartirse sin riesgo. Un error habitual consiste en convertir en entidad todo aquello que en la base de datos merece una tabla, cuando la pregunta correcta es si el negocio necesita distinguir dos instancias con los mismos atributos.</p>
+
+      <!-- Foto decorativa (catálogo) · 04_img del diseñador, sin pie (el Word no trae «Pie:»). DISEÑO: la foto ya viene
+           enmarcada por el diseñador: va tal como llegó, con la variante «tal cual» de gov-u01-irp (ova:extras, al
+           final). Texto alternativo literal de Accesibilidad_imagenes.docx (arquitecto, 2026-11-29). -->
+      <figure class="ova-foto-ancha ova-foto-ancha--tal-cual" data-reveal>
+        <img src="assets/img/curso/04_img_arquitecturaeingenieriadesoftware.webp"
+             alt="Bus turístico circulando por una carretera, con montañas, en un entorno de transporte turístico." />
+      </figure>
+
+      <p data-reveal>El elemento decisivo para esta unidad es el <strong>agregado</strong>: un conjunto de entidades y objetos de valor que se trata como una unidad para los propósitos de los cambios de datos, con una entidad designada como <strong>raíz del agregado</strong> que es el único punto de acceso desde el exterior. Todo lo que está dentro de la frontera se modifica mediante operaciones de la raíz; ningún componente externo puede tomar una referencia directa a un objeto interno ni modificarlo por su cuenta. La razón de ser de esa restricción es una sola y debe quedar clara antes de continuar.</p>
+      <p data-reveal>La frontera del agregado es <strong>la frontera dentro de la cual se garantiza la consistencia inmediata de las invariantes del negocio</strong>.</p>
+      <p data-reveal>Una <strong>invariante</strong> es una regla que debe cumplirse en todo momento, no «casi siempre» ni «al cierre del día». En Andes Travel, dentro del contexto de Operación de Servicios, una invariante es: «la suma de asientos comprometidos en una salida no puede superar la capacidad del vehículo asignado». Si esa regla debe cumplirse siempre, entonces los asientos comprometidos y la capacidad deben modificarse dentro de la misma transacción y, por tanto, pertenecen al mismo agregado. Esa es toda la lógica del diseño de agregados, y de ella se deduce el esquema de datos del tema siguiente.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 5. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 5</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Elementos del modelo de dominio: criterio de identificación y consecuencia de diseño</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Elemento</strong></th><th><strong>Se reconoce porque</strong></th><th><strong>Consecuencia de diseño</strong></th><th><strong>Ejemplo en el caso</strong></th></tr></thead>
+          <tbody>
+            <tr><td>Entidad</td><td>El negocio necesita distinguirla y seguirla en el tiempo</td><td>Requiere identificador estable, versión y control de concurrencia</td><td>Reserva, Salida programada, Comprobante</td></tr>
+            <tr><td>Objeto de valor</td><td>Se define por sus atributos y puede reemplazarse completo</td><td>Inmutable; se persiste embebido o como columnas de la raíz</td><td>Importe con moneda, Rango de fechas, Punto de recojo</td></tr>
+            <tr><td>Agregado</td><td>Agrupa objetos que deben cumplir una invariante conjunta</td><td>Define la frontera transaccional y la unidad de persistencia</td><td>Salida programada con sus asientos comprometidos</td></tr>
+            <tr><td>Raíz del agregado</td><td>Es el único punto de entrada desde fuera de la frontera</td><td>Expone las operaciones que protegen las invariantes</td><td>Salida programada</td></tr>
+            <tr><td>Repositorio</td><td>Recupera y persiste agregados completos</td><td>Se define uno por raíz de agregado, nunca por entidad interna</td><td>RepositorioDeSalidas</td></tr>
+            <tr><td>Servicio de dominio</td><td>Expresa una operación del negocio que no pertenece a una sola entidad</td><td>Sin estado; opera sobre agregados y objetos de valor</td><td>Cálculo de penalidad de cancelación</td></tr>
+            <tr><td>Evento de dominio</td><td>Registra un hecho del negocio ya ocurrido dentro del contexto</td><td>Se publica al confirmar la transacción del agregado</td><td>CupoComprometido, SalidaCancelada</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La columna de consecuencia es la que orienta el diseño del esquema de datos: la unidad de persistencia es el agregado, no la entidad individual.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Evans (2015) y Vernon (2013).</p>
+      </figure>
+
+      <p data-reveal>Con el vocabulario fijado, el trabajo consiste en decidir las fronteras. Aquí conviene apoyarse en cuatro reglas de diseño que Vernon (2013) formuló y que la práctica ha confirmado; se trata de una obra que el sílabo incorpora como bibliografía obligatoria de fundamento teórico.</p>
+
+      <!-- Acordeón (catálogo): «Ítem N» no se muestra. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cuatro reglas para diseñar agregados</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Proteger solo invariantes verdaderas</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Dentro de la frontera se protegen únicamente las invariantes verdaderas del negocio: si una regla admite cumplirse con retraso, no justifica ampliar el agregado.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Diseñar agregados pequeños</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Cuanto más grande el agregado, más objetos se bloquean en cada transacción, mayor la contención bajo concurrencia y mayor el costo de carga.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Referenciar por identidad</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Otros agregados se referencian por identidad y no por referencia directa al objeto: una reserva guarda el identificador de la salida, no el objeto salida completo.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Consistencia eventual entre agregados</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Se recomienda cuando el negocio la tolera. Si varias raíces requieren una operación inmediata, identifique la necesidad real y revise la frontera o el mecanismo autoritativo. No amplíe el agregado por consultas ni suponga que toda relación externa admite retraso.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Ejemplo contextualizado.</strong> El siguiente caso evidencia cómo se decide la frontera de un agregado a partir de una invariante del negocio. En el contexto de Operación de Servicios, el equipo debe modelar el compromiso de cupo. La regla del negocio es: una salida del <em>tour</em> Valle Sagrado del 15 de julio, operada con un bus de cuarenta y cinco asientos, no puede comprometer más de cuarenta y cinco asientos. Dos diseños compiten.</p>
+
+      <!-- Comparativo (catálogo), neutro, mismo aspecto que «Entidad y objeto de valor». -->
+      <h3 class="ova-rotulo" data-reveal><strong>Dos diseños para el compromiso de cupo</strong></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Agregado Salida</strong></span>
+          <p>La raíz mantiene la capacidad, la lista de asientos comprometidos y las operaciones comprometerAsientos y liberarAsientos; la invariante se verifica dentro de la raíz, en la misma transacción, con control de concurrencia optimista por versión.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Agregado Reserva</strong></span>
+          <p>Coloca en la reserva la referencia a la salida y el número de asientos, y confía en que un proceso posterior detecte las sobreventas.</p>
+        </div>
+      </div>
+
+      <p data-reveal>El equipo elige el primero, y la justificación es explícita: la sobreventa de un bus no es un descuadre contable que se corrige al cierre, es un pasajero de pie en la carretera a Ollantaytambo. La regla debe cumplirse de manera inmediata y, por tanto, la capacidad y los asientos comprometidos deben vivir dentro de la misma frontera transaccional.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-29). Concepto: «la sobreventa de un bus no es un descuadre contable que se corrige al cierre, es un pasajero de pie en la carretera a Ollantaytambo»;
+           va después del párrafo que ilustra. EDITORIAL · el pie y el texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-pasajero-de-pie.svg" alt="Un bus en la carretera, visto de lado y abierto para que se vea el interior. Todos los asientos están ocupados por pasajeros sentados. Adelante, un pasajero amarillo viaja de pie, agarrado del pasamanos: no hay asiento para él." />
+        <figcaption>La sobreventa de un bus es un pasajero de pie en la carretera.</figcaption>
+      </figure>
+      <p data-reveal>La decisión tiene consecuencias que se asumen por escrito: bajo alta concurrencia, dos ventas simultáneas sobre la misma salida competirán por la misma versión del agregado y una de ellas deberá reintentar; el agregado se mantiene pequeño ―capacidad, asientos comprometidos y estado, sin datos comerciales del pasajero― precisamente para que esa contención dure milisegundos. La reserva, en el contexto de Ventas, es un agregado distinto que referencia la salida por identidad y se sincroniza con el compromiso de cupo mediante eventos.</p>
+      <p data-reveal><strong>Idea clave.</strong> Note el razonamiento que sostiene la decisión, porque es el que usted deberá reproducir en su propio caso. No se preguntó qué objetos «van juntos» ni qué resulta cómodo de consultar; se preguntó qué regla no admite retraso y se construyó la frontera alrededor de ella. Luego, se aceptó el costo de esa elección en lugar de negarlo.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo): «Importante», azul, el mismo aspecto que en 2.1. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>Es primordial considerar que <strong>la frontera del agregado es una frontera de consistencia transaccional y no una comodidad de navegación</strong>. La señal de que esta regla se está violando aparece cuando alguien justifica ampliar un agregado con argumentos de lectura: «así traemos la salida con todas sus reservas y el pasajero de cada una en una sola consulta». Las necesidades de lectura se resuelven con consultas dedicadas o con un modelo de lectura separado ―exactamente lo que ofrece CQRS, que ya trabajó en el tema anterior―, nunca ampliando la frontera transaccional. El costo de confundir ambas cosas es medible bajo concurrencia: cada operación bloquea un conjunto de objetos mucho mayor que el necesario, y el sistema se degrada justo cuando más tráfico tiene, es decir, en temporada alta.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Corresponde ahora el procedimiento. Modelar un agregado, partiendo de un contexto ya delimitado, admite una secuencia que conviene aplicar en este orden y no en otro.</p>
+
+      <!-- Listado de pasos vertical (catálogo): «Paso N» no se muestra; el número lo pone el componente -->
+      <h3 class="ova-rotulo" data-reveal><strong>Siete pasos para modelar un agregado</strong></h3>
+      <div class="ova-stepper ova-stepper--lista" data-reveal>
+        <div class="ova-step"><div class="ova-step__num"><span>01</span></div><div class="ova-step__card"><h3><strong>Enuncie las invariantes</strong></h3><p>Escriba las invariantes del contexto, cada una en una frase, usando el lenguaje ubicuo y sin conjunciones.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>02</span></div><div class="ova-step__card"><h3><strong>Pregunte si admiten retraso</strong></h3><p>Para cada invariante, pregunte al negocio si admite cumplirse con retraso y, en caso afirmativo, cuánto; esa pregunta, formulada con una cifra concreta, separa las invariantes verdaderas de las aspiraciones.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>03</span></div><div class="ova-step__card"><h3><strong>Agrupe los objetos participantes</strong></h3><p>Agrupe los objetos que participan en cada invariante verdadera: ese grupo es un candidato a agregado.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>04</span></div><div class="ova-step__card"><h3><strong>Elija la raíz</strong></h3><p>Elija como raíz la entidad que el negocio identifica y nombra, y a través de la cual resulta natural expresar las operaciones.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>05</span></div><div class="ova-step__card"><h3><strong>Revise el tamaño</strong></h3><p>Expulse todo lo que no participe en la invariante, convirtiéndolo en objeto de valor, en otro agregado o en una referencia por identidad.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>06</span></div><div class="ova-step__card"><h3><strong>Defina las operaciones de la raíz</strong></h3><p>Hágalo de modo que sea imposible dejar el agregado en un estado inválido: si existe una secuencia de llamadas públicas que produce una violación, el diseño está incompleto.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>07</span></div><div class="ova-step__card"><h3><strong>Declare los eventos de dominio</strong></h3><p>Indique qué eventos publica el agregado al completarse cada operación, porque son el mecanismo con el que el resto del sistema se enterará del cambio.</p></div></div>
+      </div>
+
+      <p data-reveal><strong>Para tener en cuenta.</strong> Al modelar agregados, tenga en cuenta una comprobación barata y muy reveladora: intente <strong>construir el agregado en un estado inválido</strong> desde una prueba automatizada. Si puede crear una salida con cuarenta y seis asientos comprometidos sobre una capacidad de cuarenta y cinco, invocando únicamente métodos públicos, la invariante no está protegida por el modelo sino por la disciplina de quien lo usa, y esa disciplina se pierde con la rotación del equipo. La corrección consiste en trasladar las validaciones al constructor y a los métodos de la raíz, y en eliminar los métodos de acceso que permiten modificar el estado interno desde fuera. Esta comprobación, ejecutada sobre cada agregado, es además la forma más económica de detectar dominios anémicos, que es el defecto que trabajó en la unidad 1.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo): «Error frecuente», rosado. Icono de la Nota para el agente (equis en un círculo). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--error">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:close-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Error frecuente</strong></h4>
+            <p>En el diseño de agregados es frecuente encontrar el <strong>agregado sobredimensionado</strong>: una raíz que arrastra colecciones completas de entidades relacionadas, del tipo Tour conteniendo todas sus salidas, cada salida con todas sus reservas y cada reserva con todos sus pasajeros. Ocurre porque el modelo se deriva del diagrama entidad-relación en lugar de derivarse de las invariantes, y porque las herramientas de mapeo objeto-relacional facilitan declarar asociaciones de colección sin que nadie evalúe su costo. Las consecuencias son predecibles y severas: cargar una reserva obliga a materializar miles de objetos, cualquier modificación bloquea el árbol completo, dos usuarios que reservan <em>tours</em> distintos del mismo producto entran en conflicto, y el rendimiento se desploma exactamente en temporada alta. Se detecta revisando dos indicadores: el número de objetos que se cargan al recuperar el agregado y la tasa de conflictos de concurrencia sobre la misma raíz. Se corrige separando los agregados y sustituyendo las asociaciones de colección por referencias por identidad, con la consecuencia asumida de que las consultas que antes navegaban el árbol ahora requerirán una vista dedicada.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Un agregado cumple el estándar esperado solo si cumple estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Al menos una invariante enunciada por escrito justifica su frontera, y el negocio declaró que esa invariante no admite retraso.</li>
+        <li>Toda modificación del estado interno ocurre mediante operaciones de la raíz, y ningún método público permite dejar el agregado en un estado inválido.</li>
+        <li>Las referencias a otros agregados se realizan por identidad y no por objeto.</li>
+        <li>Se recupera y persiste como una unidad completa mediante un repositorio propio de su raíz.</li>
+        <li>El número de objetos que se materializan al cargarlo es acotado y conocido, sin colecciones de crecimiento ilimitado.</li>
+        <li>Cada operación que modifica el estado declara el evento de dominio que publica al confirmarse.</li>
+      </ul>
+
+      <p data-reveal>Si el primer criterio no se cumple, lo que existe no es un agregado sino una agrupación de conveniencia, y deberá revisarse antes de derivar el esquema de datos.</p>
+      <p data-reveal><strong>Profundización conceptual.</strong> El agregado debe entenderse como frontera de consistencia y de transacción, no como una agrupación de entidades relacionadas. Una relación entre objetos no basta para incluirlos en el mismo agregado: deben compartir una invariante que requiera protección dentro de la misma operación. Cuando una regla puede cumplirse de manera eventual, conviene evaluar otra frontera de agregado y coordinarla mediante eventos o procesos posteriores.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> En lugar de agrupar entidades por semejanza o comodidad de consulta, este ejercicio le pide construir la frontera del agregado desde una regla que debe mantenerse siempre verdadera. La práctica busca que pueda defender qué queda dentro, qué queda fuera y por qué.</p>
+
+      <!-- Slider de pasos (catálogo), mismo aspecto que el de 2.1. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Diseñe un agregado desde una invariante</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> Una salida de transporte no puede tener dos pasajeros en el mismo asiento, y el bloqueo de un asiento debe ser atómico frente a reservas concurrentes.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Formule la invariante</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Identifique los participantes</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Proponga la raíz</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Excluya lo que sobra</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Defina transacción y concurrencia</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active"><div class="ova-tabs__media"><div>
+              <h4><strong>Formule la invariante</strong></h4>
+              <p>En una salida, cada número de asiento puede tener como máximo un compromiso activo.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Identifique los participantes</strong></h4>
+              <p>Participan simultáneamente la capacidad de la salida y los compromisos de asiento identificados.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Proponga la raíz</strong></h4>
+              <p>Una propuesta es el agregado Salida, con capacidad y compromisos identificados; su raíz ejecuta bloquearAsiento y liberarAsiento. También se puede evaluar un agregado AsientoDeSalida si protege todas las reglas necesarias; la solución elegida debe explicar esa frontera.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Excluya lo que sobra</strong></h4>
+              <p>Los datos comerciales y el perfil del pasajero quedan fuera, porque no participan en esa regla.</p>
+            </div></div></div>
+            <div class="ova-tabs__panel"><div class="ova-tabs__media"><div>
+              <h4><strong>Defina transacción y concurrencia</strong></h4>
+              <p>La persistencia compara la versión de la raíz dentro de la transacción; si dos solicitudes usan la misma versión, solo una confirma y la otra recarga antes de decidir si reintenta. Prueba de contraste: dos solicitudes concurrentes sobre el mismo asiento deben producir un compromiso y un rechazo, nunca dos confirmaciones.</p>
+            </div></div></div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> La frontera del agregado contiene todo lo necesario para proteger la invariante y no incorpora objetos únicamente por conveniencia de navegación o por relaciones de consulta.</p>
+      <p data-reveal>Usted ya delimitó los contextos y modeló los agregados de cada uno. Falta la operación que convierte ese modelo en un sistema que funciona: llevarlo a datos persistentes, decidir qué servicio es propietario de cada dato y establecer cómo se mantendrá coherente la información que interesa a más de un contexto. Ese es el contenido del último tema de la unidad y el objeto directo del resultado de aprendizaje.</p>
+
+      <!-- Relacionar (catálogo): va después del párrafo puente al tema 3, en el orden del Word. Llamado: «Instrucción:» del
+           Word. La raya de cada línea del Word separa término y ejemplo y no se muestra. La letra la pone el componente;
+           la segunda columna va en otro orden para que el ejercicio no quede resuelto (EDITORIAL · el orden).
+           Sin «Acierto:» ni «Error:» en el Word: con errores sale la frase del componente; con todo correcto, el conteo. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Patrones del mapa de contextos en Andes Travel</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en un elemento y después en el que le corresponde. La letra de la izquierda aparecerá en la tarjeta que usted una. Para cambiar una unión, vuelva a hacer clic en uno de los dos elementos.</p>
+      <div class="ova-empar" data-reveal>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A">Capa anticorrupción</button>
+          <button class="ova-empar__item" data-ova-match="B">Servicio de host abierto</button>
+          <button class="ova-empar__item" data-ova-match="C">Lenguaje publicado</button>
+          <button class="ova-empar__item" data-ova-match="D">Cliente-proveedor</button>
+          <button class="ova-empar__item" data-ova-match="E">Caminos separados</button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">Formato del comprobante electrónico exigido por la administración tributaria.</button>
+          <button class="ova-empar__item" data-ova-match="E">Herramienta de encuestas de satisfacción, sin conexión con el sistema.</button>
+          <button class="ova-empar__item" data-ova-match="A">Integración con los servicios de identidad y tributarios del Estado.</button>
+          <button class="ova-empar__item" data-ova-match="D">Operación de Servicios como cliente de Ventas: negocia qué datos necesita en el evento.</button>
+          <button class="ova-empar__item" data-ova-match="B">Contexto de Ventas expone el catálogo de productos al canal mayorista.</button>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u02-ddd · tema2). No toca el motor ni la piel. Reglas copiadas de
+     gov-u01-irp · tema2, ya aprobadas por el arquitecto.
+
+     DISEÑO · Foto decorativa tal como llegó del diseñador (04_img), que ya trae su marco: sin la mordida con sol, la
+     estrella ni los cuadros de la piel, y sin recortarla a franja (la variante de gov-u01-dcc, aprobada por el
+     arquitecto el 2026-11-22). */
+  .ova-foto-ancha--tal-cual::before,
+  .ova-foto-ancha--tal-cual::after { content: none; }
+  .ova-foto-ancha--tal-cual img {
+    height: auto; max-height: none;
+    object-fit: contain;
+    border-radius: 0;
+  }
+
+  /* Celular · globos de 01_inf (12 a 39 palabras): la caja crece mientras uno está abierto hacia abajo
+     (la regla de gov-u01-dcc, KIT-022 #3). Medida por confirmar en la revisión del diagramador. */
+  /* Medida de la revisión del diagramador (2026-11-29, aprobada): solo el globo del punto 2 se sale de la imagen
+     (73 a 114 px según el ancho); con 290 y 240 px la caja dejaba hasta 350 px vacíos. Una sola regla. */
+  .ova-hotspots--crece:has(.ova-hotspot.is-open:not(.is-arriba)) { padding-bottom: 140px !important; }
+
+  /* Figura 1 del diseñador en celular: en vez de encogerse hasta no leerse, conserva 720 px y se desliza dentro de su
+     caja, como los puntos interactivos (arquitecto, 2026-11-23; hasta la lupa de KIT-022 #4). */
+  @media (max-width: 720px) {
+    .ova-figura--desliza .ova-figura__hero { overflow-x: auto; }
+    .ova-figura--desliza .ova-figura__hero img { width: 720px; min-width: 720px; max-width: none; height: auto; }
+  }
+
+  /* Nota y Fuente de las tablas y de la Figura 1 sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en
+     cursiva) hasta KIT-022 #9. */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  .ova-figura__nota { margin: 8px 0 0; font-style: normal; }
+
+  /* Cursiva del DI en títulos: Manrope no trae itálica y la inclinación sintética se come el espacio siguiente
+     (revisión del diagramador, aprobada 2026-11-29; candidata a la piel de Andina por REQ AND-*). */
+  .ua-seccion__titulo em, .ova-rotulo em { padding-right: .1em; }
+  /* Lupa de la ilustración colgada de la esquina en el celular, igual que en gov-u01-irp y en la introducción. Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

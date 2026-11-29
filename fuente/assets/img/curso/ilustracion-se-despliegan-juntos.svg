@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Un único equipo de tres personas empuja una sola carretilla. Sobre ella van cuatro cajas distintas, cada una con su figura: círculo, cuadrado, triángulo y rombo. Una correa amarilla las amarra a las cuatro, que salen juntas.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u02-ddd · tema 1 (cuerpo · 1.1, ley de Conway, después de «Se trata de una fuente fundacional…»)
+       Concepto (DI, ese párrafo): «si usted define cuatro servicios, pero mantiene un único equipo que trabaja sobre
+       los cuatro, obtendrá cuatro artefactos que se despliegan juntos.»
+       La carretilla y la correa son la metáfora de «se despliegan juntos»; el equipo es de tres por dibujo.
+       Único amarillo: la correa que amarra los cuatro artefactos. Sin texto. -->
+  <defs>
+    <linearGradient id="ilu-se-despliegan-juntos-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-se-despliegan-juntos-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-se-despliegan-juntos-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-se-despliegan-juntos-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-se-despliegan-juntos-fondo)"/>
+    <circle cx="700" cy="200" r="240" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ El único equipo ══ -->
+    <circle cx="96" cy="176" r="24" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M72 174A24 24 0 0 1 118 162Q102 170 72 174Z" fill="#3A93D0"/>
+    <path d="M60 400V240Q60 206 96 206Q132 206 132 240V400Z" fill="#3A93D0"/>
+    <circle cx="184" cy="160" r="24" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M160 158A24 24 0 0 1 206 146Q190 154 160 158Z" fill="#00417B"/>
+    <path d="M148 400V224Q148 190 184 190Q220 190 220 224V400Z" fill="#00417B"/>
+    <circle cx="272" cy="184" r="24" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M248 182A24 24 0 0 1 294 170Q278 178 248 182Z" fill="#1C4578"/>
+    <path d="M236 400V248Q236 214 272 214Q308 214 308 248V400Z" fill="#1C4578"/>
+    <path d="M298 240L352 222" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+
+    <!-- ══ La carretilla: un solo despliegue ══ -->
+    <path d="M396 325L356 214" fill="none" stroke="#132B41" stroke-width="8" stroke-linecap="round"/>
+    <path d="M340 220L372 208" fill="none" stroke="#132B41" stroke-width="8" stroke-linecap="round"/>
+    <rect x="388" y="318" width="640" height="16" rx="6" fill="#132B41"/>
+    <g fill="#FFFFFF" stroke="#132B41" stroke-width="7"><circle cx="460" cy="352" r="15"/><circle cx="956" cy="352" r="15"/></g>
+
+    <!-- ══ Los cuatro servicios definidos: cuatro artefactos ══ -->
+    <g fill="#FFFFFF" stroke="#00417B" stroke-width="4" filter="url(#ilu-se-despliegan-juntos-sombra)">
+      <rect x="412" y="150" width="134" height="168" rx="14"/>
+      <rect x="562" y="150" width="134" height="168" rx="14"/>
+      <rect x="712" y="150" width="134" height="168" rx="14"/>
+      <rect x="862" y="150" width="134" height="168" rx="14"/>
+    </g>
+    <circle cx="479" cy="206" r="24" fill="#3A93D0"/>
+    <rect x="606" y="183" width="46" height="46" rx="8" fill="#00417B"/>
+    <path d="M779 180L808 230H750Z" fill="#1C4578"/>
+    <path d="M929 178L957 206L929 234L901 206Z" fill="#3A93D0"/>
+
+    <!-- ══ La correa que los amarra: ÚNICO AMARILLO ══ -->
+    <rect x="404" y="262" width="600" height="18" rx="4" fill="#F0B443"/>
+    <rect x="690" y="255" width="30" height="32" rx="5" fill="#F0B443" stroke="#132B41" stroke-width="3"/>
+
+    <path d="M1070 236H1150M1136 222L1150 236L1136 250" fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  </g>
+</svg>

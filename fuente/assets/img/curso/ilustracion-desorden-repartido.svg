@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="A la izquierda, un solo repositorio, dibujado como una caja, con una madeja enredada dentro. Una flecha lleva a la derecha, donde la misma madeja sigue igual de enredada, ahora repartida en doce cajas de borde amarillo: los hilos cruzan de una caja a otra.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u02-ddd · tema 1 (cuerpo · 1.1, después de «Importante. Es fundamental considerar…»)
+       Concepto (DI, ese párrafo): «Si en cambio el dolor es código desordenado, reglas duplicadas o pruebas lentas, la división
+       en servicios no lo resolverá: lo distribuirá. Un desorden repartido en doce repositorios es considerablemente más
+       caro de corregir que el mismo desorden concentrado en uno.»
+       La madeja de la derecha es el mismo trazo de la izquierda, ampliado. Las cajas de la derecha son doce (3 × 4).
+       Único amarillo: la división en doce repositorios. Sin texto. -->
+  <defs>
+    <linearGradient id="ilu-desorden-repartido-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-desorden-repartido-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-desorden-repartido-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-desorden-repartido-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-desorden-repartido-fondo)"/>
+    <circle cx="850" cy="200" r="230" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ Uno: el desorden concentrado en un repositorio ══ -->
+    <rect x="150" y="80" width="300" height="240" rx="16" fill="#FFFFFF" stroke="#00417B" stroke-width="4" filter="url(#ilu-desorden-repartido-sombra)"/>
+    <path d="M408 117C422 123 383 198 362 218C342 238 292 253 283 237C274 220 286 113 307 117C328 122 418 245 408 262C398 279 281 219 245 220C209 221 178 278 191 269C205 260 308 166 325 168C341 170 307 281 290 283C274 285 234 183 224 179C214 175 206 267 230 257C255 248 346 145 373 121C400 98 405 110 393 117C380 125 303 137 298 165C294 193 376 278 367 287C358 296 270 245 244 219C219 193 205 122 213 130C222 138 291 252 295 268C300 283 235 245 238 222C241 200 284 142 312 132C340 122 425 162 407 163C389 164 222 129 204 139C186 149 292 220 298 224C304 229 227 159 241 168C255 176 380 274 379 275C378 276 236 188 235 172C233 155 341 167 370 174C399 181 407 207 409 214C411 222 403 219 382 219C361 220 305 234 280 216C255 199 212 122 230 114C249 106 377 166 392 169C406 172 344 116 317 132C290 148 234 241 231 266C228 290 292 294 299 279C307 265 258 206 276 179C294 152 393 110 408 117Z" fill="none" stroke="#00417B" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <path d="M510 200H590M576 186L590 200L576 214" fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+
+    <!-- ══ Doce: el mismo desorden, repartido. Los doce repositorios: ÚNICO AMARILLO ══ -->
+    <g fill="#FFFFFF" stroke="#F0B443" stroke-width="6" filter="url(#ilu-desorden-repartido-sombra)">
+      <rect x="650" y="59" width="124" height="60" rx="10"/>
+      <rect x="788" y="59" width="124" height="60" rx="10"/>
+      <rect x="926" y="59" width="124" height="60" rx="10"/>
+      <rect x="650" y="133" width="124" height="60" rx="10"/>
+      <rect x="788" y="133" width="124" height="60" rx="10"/>
+      <rect x="926" y="133" width="124" height="60" rx="10"/>
+      <rect x="650" y="207" width="124" height="60" rx="10"/>
+      <rect x="788" y="207" width="124" height="60" rx="10"/>
+      <rect x="926" y="207" width="124" height="60" rx="10"/>
+      <rect x="650" y="281" width="124" height="60" rx="10"/>
+      <rect x="788" y="281" width="124" height="60" rx="10"/>
+      <rect x="926" y="281" width="124" height="60" rx="10"/>
+    </g>
+    <path d="M1017 84C1040 93 979 197 947 225C915 253 838 275 823 251C809 228 829 79 861 85C894 90 1034 262 1018 286C1002 310 821 226 765 228C708 230 660 309 681 297C702 284 863 152 889 155C914 159 861 313 835 315C809 318 747 177 731 171C715 165 703 294 742 280C781 267 922 123 964 90C1006 58 1013 75 994 85C975 95 854 112 848 151C841 191 969 309 955 321C941 334 803 263 763 227C723 190 702 90 715 102C728 113 836 273 843 295C849 316 749 263 754 231C758 200 825 119 868 105C912 92 1045 147 1017 149C989 150 729 100 701 114C672 129 837 227 847 234C856 241 737 143 758 155C779 167 975 304 973 305C972 306 751 184 748 160C746 137 913 153 959 163C1004 173 1016 209 1019 220C1022 230 1011 227 978 227C944 228 858 247 819 223C779 199 712 91 741 80C770 69 971 153 993 157C1016 162 918 83 876 105C835 128 748 257 743 292C738 326 837 331 849 311C860 291 785 209 813 171C841 133 995 75 1017 84Z" fill="none" stroke="#00417B" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+</svg>

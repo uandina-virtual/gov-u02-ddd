@@ -1,0 +1,64 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el número de la unidad. Título: el encabezado literal del DI, «Introducción»,
+             sin título editorial (decisión del 2026-10-10, la de Scala; INSTITUCION §2).
+             Sin párrafo de apertura (.ova-screen__lead): el Word no distingue el primer párrafo de los
+             demás; los tres van en cuerpo, como en gov-u01-irp (arquitecto, 2026-11-29). -->
+        <div class="ova-screen__eyebrow">Unidad 2</div>
+        <h1 class="ova-screen__title">Introducción</h1>
+      </header>
+
+      <!-- Los tres párrafos de «Introducción», literales, en cuerpo. Plan aprobado por el arquitecto
+           (2026-11-29). Las cursivas son las del Word: en el segundo párrafo «(ubiquitous language)»
+           viene sin cursiva y va así. -->
+      <p data-reveal>El diseño de arquitecturas de <em>software</em> modernas requiere comprender cómo se organizan los componentes de un sistema, cómo se comunican y de qué manera responden a las necesidades del negocio. En esta unidad, se abordarán las características de las arquitecturas monolíticas, los microservicios y las arquitecturas orientadas a eventos, así como el patrón CQRS, considerando sus ventajas, limitaciones y criterios de aplicación.</p>
+      <p data-reveal>Posteriormente, se profundizará en <em>Domain-Driven Design</em> (DDD) como enfoque para diseñar soluciones de <em>software</em> a partir del conocimiento del negocio. Se estudiarán conceptos como los contextos delimitados (<em>bounded contexts</em>), el lenguaje ubicuo (ubiquitous language), los agregados y las entidades de dominio, fundamentales para establecer fronteras claras, organizar las responsabilidades y mantener la coherencia de los modelos.</p>
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-29). Concepto:
+           segundo párrafo, «establecer fronteras claras, organizar las responsabilidades y mantener la
+           coherencia de los modelos»; va después del párrafo que ilustra. EDITORIAL · el pie y el texto
+           alternativo no vienen del DI. Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-fronteras-claras.svg" alt="Un tablero con tres zonas separadas, cada una encerrada por una frontera. Dentro de la primera hay solo círculos unidos entre sí; dentro de la segunda, solo cuadrados; dentro de la tercera, solo triángulos. Ninguna línea cruza de una zona a otra. Una persona, a la derecha, traza con un marcador la frontera de la tercera zona, que es amarilla." />
+        <figcaption>Tres fronteras claras en el tablero: cada una reúne sus responsabilidades y mantiene coherente su modelo.</figcaption>
+      </figure>
+
+      <p data-reveal>Finalmente, se explorará el diseño de esquemas de datos a nivel de dominio, con énfasis en el modelado para microservicios y las estrategias de consistencia entre contextos delimitados. A través del caso empresarial de Andes Travel, se relacionarán estos conocimientos con decisiones arquitectónicas que permitan desarrollar sistemas alineados con las reglas del negocio y sus necesidades de evolución.</p>
+
+      <section class="ua-seccion" id="que-va-a-lograr" data-reveal>
+        <h2 class="ua-seccion__titulo">¿Qué va a lograr <span class="ua-suave">en esta</span> <span class="ua-remate">unidad</span>?</h2>
+        <!-- DISEÑO: Bloque destacado - sin fondo (catálogo): los cuatro campos del DI, rótulo y párrafo
+             literales, misma pieza para todos; el resultado de aprendizaje se ve igual que en «Contenido
+             de la unidad». Los iconos son decorativos. Como gov-u01-irp. En el Word los cuatro rótulos
+             van sin negrilla: son el título de la pieza. -->
+        <div class="ova-campos">
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:target" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Resultado de aprendizaje</h4>
+            <p>Gestiona el diseño de esquemas de datos a nivel de dominio aplicando <em>Domain-Driven Design</em> (<em>bounded contexts</em>, <em>aggregates</em> y <em>ubiquitous language</em>), para una arquitectura de microservicios o <em>event-driven</em> de un sistema empresarial.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:account-group-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Público objetivo</h4>
+            <p>Profesionales participantes de la Maestría en Ingeniería de Sistemas con mención en Ingeniería de Software de la Escuela de Posgrado, en el contexto peruano.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:school-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">¿Qué va a aprender?</h4>
+            <p>Diseñar soluciones de <em>software</em> complejas, escalables y seguras aplicando patrones de arquitectura, ingeniería de requisitos y principios de calidad, para desarrollar sistemas que respondan a las necesidades del ecosistema tecnológico regional e industrial.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:file-check-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Evidencia de la unidad</h4>
+            <p>Mapa de contextos delimitados de un sistema empresarial, con lenguaje ubicuo documentado por contexto, diseño de agregados con sus invariantes y fronteras de consistencia, y esquema de datos a nivel de dominio derivado de ese modelo, con la estrategia de consistencia entre contextos explicitada.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- «Desarrollo de contenidos»: separador estructural del Word antes de los temas; no se maqueta,
+           como en gov-u01-irp. -->
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u02-ddd · introduccion). No toca el motor ni la piel. */
+  /* Lupa de la ilustración colgada de la esquina en el celular, igual que en gov-u01-irp (arquitecto, 2026-11-29: «igual que en gov-u01-irp»). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Cuatro personas, una por cada área, detrás de una mesa larga. En el centro de la mesa, un letrero amarillo con la palabra «reserva». Cada persona la pronuncia y en su globo aparece una cosa distinta: una etiqueta de tarifa con una marca de confirmación, un asiento con un punto de recojo, un comprobante y un expediente con una señal de incidente.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u02-ddd · tema 2 (después del primer párrafo)
+       Concepto (DI, tema 2, primer párrafo: «Conviene volver a la frase que el gerente de tecnología…»):
+       «la palabra «reserva» significa cosas distintas según quién la pronuncie».
+       Lo que hay en cada globo sale de la fila «Reserva» de la Tabla 3 (Ventas, Operación de Servicios, Facturación,
+       Postventa). No dibuja contextos, fronteras ni relaciones: no es el mapa de la Figura 1 (01_fig) ni las señales
+       de 01_inf (regla de oro 8), ni las zonas de «Fronteras claras» (introducción).
+       Único amarillo: el letrero con la palabra. Único rótulo: «reserva», literal del DI. -->
+  <defs>
+    <linearGradient id="ilu-una-palabra-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-una-palabra-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-una-palabra-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-una-palabra-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-una-palabra-fondo)"/>
+    <circle cx="600" cy="190" r="230" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ Los cuatro globos: lo que cada área entiende ══ -->
+    <g filter="url(#ilu-una-palabra-sombra)" fill="#FFFFFF">
+      <path d="M88 28H232A18 18 0 0 1 250 46V140A18 18 0 0 1 232 158H174L160 180L146 158H88A18 18 0 0 1 70 140V46A18 18 0 0 1 88 28Z"/>
+      <path d="M318 28H462A18 18 0 0 1 480 46V140A18 18 0 0 1 462 158H404L390 180L376 158H318A18 18 0 0 1 300 140V46A18 18 0 0 1 318 28Z"/>
+      <path d="M738 28H882A18 18 0 0 1 900 46V140A18 18 0 0 1 882 158H824L810 180L796 158H738A18 18 0 0 1 720 140V46A18 18 0 0 1 738 28Z"/>
+      <path d="M968 28H1112A18 18 0 0 1 1130 46V140A18 18 0 0 1 1112 158H1054L1040 180L1026 158H968A18 18 0 0 1 950 140V46A18 18 0 0 1 968 28Z"/>
+    </g>
+
+    <!-- Ventas: intención de compra con tarifa aplicada y estado de confirmación -->
+    <g transform="translate(160 93)">
+      <path d="M-46 -28H14L46 0L14 28H-46Z" fill="#E8EDF5" stroke="#00417B" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="24" cy="0" r="5" fill="#00417B"/>
+      <path d="M-32 0L-20 12L0 -12" fill="none" stroke="#3A93D0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Operación de Servicios: cupo comprometido en una salida concreta, con asiento y punto de recojo -->
+    <g transform="translate(390 93)">
+      <rect x="-44" y="-38" width="17" height="60" rx="7" fill="#00417B"/>
+      <rect x="-44" y="12" width="54" height="17" rx="7" fill="#00417B"/>
+      <rect x="-22" y="29" width="9" height="13" fill="#00417B"/>
+      <path d="M34 28C14 6 12 -24 34 -24C56 -24 54 6 34 28Z" fill="#3A93D0"/>
+      <circle cx="34" cy="-6" r="7" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Facturación: hecho generador del comprobante -->
+    <g transform="translate(810 93)">
+      <path d="M-30 -42H30V38L20 30L10 38L0 30L-10 38L-20 30L-30 38Z" fill="#E8EDF5" stroke="#00417B" stroke-width="3.5" stroke-linejoin="round"/>
+      <g fill="#00417B" opacity=".6">
+        <rect x="-18" y="-28" width="36" height="5" rx="2.5"/>
+        <rect x="-18" y="-14" width="26" height="5" rx="2.5"/>
+        <rect x="-18" y="0" width="36" height="5" rx="2.5"/>
+      </g>
+    </g>
+
+    <!-- Postventa: expediente que agrupa un incidente y sus actuaciones -->
+    <g transform="translate(1040 93)">
+      <path d="M-46 -34H-14L-4 -22H46V36H-46Z" fill="#E8EDF5" stroke="#00417B" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="0" cy="8" r="18" fill="#1C4578"/>
+      <path d="M0 -2V10" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="19" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <!-- ══ Quienes la pronuncian: una persona por área ══ -->
+    <circle cx="160" cy="214" r="22" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M138 212A22 22 0 0 1 180 200Q166 208 138 212Z" fill="#00417B"/>
+    <path d="M128 318V272Q128 242 160 242Q192 242 192 272V318Z" fill="#00417B"/>
+    <circle cx="390" cy="214" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M368 212A22 22 0 0 1 410 200Q396 208 368 212Z" fill="#3A93D0"/>
+    <path d="M358 318V272Q358 242 390 242Q422 242 422 272V318Z" fill="#3A93D0"/>
+    <circle cx="810" cy="214" r="22" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M788 212A22 22 0 0 1 830 200Q816 208 788 212Z" fill="#1C4578"/>
+    <path d="M778 318V272Q778 242 810 242Q842 242 842 272V318Z" fill="#1C4578"/>
+    <circle cx="1040" cy="214" r="22" fill="#FFFFFF" stroke="#3A93D0" stroke-width="6"/>
+    <path d="M1018 212A22 22 0 0 1 1060 200Q1046 208 1018 212Z" fill="#3A93D0"/>
+    <path d="M1008 318V272Q1008 242 1040 242Q1072 242 1072 272V318Z" fill="#3A93D0"/>
+
+    <!-- ══ La palabra, en el centro de la mesa: ÚNICO AMARILLO ══ -->
+    <rect x="576" y="296" width="48" height="22" fill="#1C4578"/>
+    <rect x="490" y="226" width="220" height="74" rx="12" fill="#F0B443" filter="url(#ilu-una-palabra-sombra)"/>
+    <text x="600" y="275" font-family="Manrope, system-ui, sans-serif" font-size="34" font-weight="600" fill="#132B41" text-anchor="middle">«reserva»</text>
+
+    <!-- ══ La mesa ══ -->
+    <rect x="40" y="316" width="1120" height="16" rx="6" fill="#1C4578"/>
+    <rect x="56" y="332" width="1088" height="68" fill="#B5E3EF" opacity=".6"/>
+  </g>
+</svg>

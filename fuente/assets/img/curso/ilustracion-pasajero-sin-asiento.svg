@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Un bus detenido en el punto de recojo, con la puerta cerrada: en cada una de sus seis ventanas se ve a un pasajero sentado. Afuera, junto al poste del punto de recojo, un pasajero más espera de pie con su maleta y muestra un boleto amarillo: no hay asiento para él.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · gov-u02-ddd · tema 3 (cuerpo · 3.2, después de P871, «Importante.»)
+       Concepto (DI, P871): «si dos servicios comprometen asientos de manera independiente y se concilia al cierre
+       del día, el resultado es un pasajero sin asiento en el punto de recojo».
+       Dibuja el resultado, no el mecanismo: ni servicios, ni conciliación, ni la cadena de la Figura 2 (02_fig),
+       ni el mapa de la Figura 1 (01_fig). Guion en insumos/ILUSTRACIONES.md.
+       Único amarillo: el boleto del pasajero que se quedó sin asiento. Sin texto. -->
+  <defs>
+    <linearGradient id="ilu-pasajero-sin-asiento-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-pasajero-sin-asiento-corte"><rect width="1200" height="400" rx="18"/></clipPath>
+    <filter id="ilu-pasajero-sin-asiento-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-pasajero-sin-asiento-corte)">
+    <rect width="1200" height="400" fill="url(#ilu-pasajero-sin-asiento-fondo)"/>
+    <circle cx="930" cy="170" r="220" fill="#FFFFFF" opacity=".5"/>
+
+    <!-- ══ El suelo ══ -->
+    <rect x="0" y="346" width="1200" height="54" fill="#B5E3EF" opacity=".45"/>
+
+    <!-- ══ El bus de la salida, completo ══ -->
+    <rect x="70" y="92" width="710" height="222" rx="30" fill="#00417B" filter="url(#ilu-pasajero-sin-asiento-sombra)"/>
+    <rect x="70" y="250" width="710" height="14" fill="#3FC0F0" opacity=".55"/>
+    <!-- seis ventanas -->
+    <g fill="#F5F8FB">
+      <rect x="100" y="124" width="86" height="92" rx="10"/>
+      <rect x="198" y="124" width="86" height="92" rx="10"/>
+      <rect x="296" y="124" width="86" height="92" rx="10"/>
+      <rect x="394" y="124" width="86" height="92" rx="10"/>
+      <rect x="492" y="124" width="86" height="92" rx="10"/>
+      <rect x="590" y="124" width="86" height="92" rx="10"/>
+    </g>
+    <!-- un pasajero sentado en cada una -->
+    <g fill="#3A93D0">
+      <path d="M115 216V208Q115 190 143 190Q171 190 171 208V216Z"/>
+      <path d="M311 216V208Q311 190 339 190Q367 190 367 208V216Z"/>
+      <path d="M507 216V208Q507 190 535 190Q563 190 563 208V216Z"/>
+    </g>
+    <g fill="#1C4578">
+      <path d="M213 216V208Q213 190 241 190Q269 190 269 208V216Z"/>
+      <path d="M409 216V208Q409 190 437 190Q465 190 465 208V216Z"/>
+      <path d="M605 216V208Q605 190 633 190Q661 190 661 208V216Z"/>
+    </g>
+    <g fill="#FFFFFF" stroke-width="5">
+      <circle cx="143" cy="166" r="16" stroke="#3A93D0"/>
+      <circle cx="241" cy="166" r="16" stroke="#1C4578"/>
+      <circle cx="339" cy="166" r="16" stroke="#3A93D0"/>
+      <circle cx="437" cy="166" r="16" stroke="#1C4578"/>
+      <circle cx="535" cy="166" r="16" stroke="#3A93D0"/>
+      <circle cx="633" cy="166" r="16" stroke="#1C4578"/>
+    </g>
+    <!-- la puerta, cerrada -->
+    <rect x="696" y="124" width="58" height="170" rx="8" fill="#1C4578" stroke="#F5F8FB" stroke-width="3"/>
+    <line x1="725" y1="126" x2="725" y2="292" stroke="#F5F8FB" stroke-width="3"/>
+    <!-- las ruedas -->
+    <g fill="#132B41">
+      <circle cx="214" cy="312" r="36"/>
+      <circle cx="600" cy="312" r="36"/>
+    </g>
+    <g fill="#E8EDF5">
+      <circle cx="214" cy="312" r="14"/>
+      <circle cx="600" cy="312" r="14"/>
+    </g>
+
+    <!-- ══ El punto de recojo ══ -->
+    <line x1="868" y1="136" x2="868" y2="348" stroke="#1C4578" stroke-width="8" stroke-linecap="round"/>
+    <rect x="832" y="62" width="72" height="76" rx="12" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <path d="M868 124C853 105 849 98 849 91A19 19 0 0 1 887 91C887 98 883 105 868 124Z" fill="#00417B"/>
+    <circle cx="868" cy="91" r="7" fill="#FFFFFF"/>
+
+    <!-- ══ El pasajero sin asiento, con su maleta ══ -->
+    <rect x="1070" y="282" width="64" height="64" rx="9" fill="#3A93D0"/>
+    <path d="M1088 282V266H1116V282" fill="none" stroke="#1C4578" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1070" y1="306" x2="1134" y2="306" stroke="#1C4578" stroke-width="4" opacity=".5"/>
+    <circle cx="1010" cy="196" r="24" fill="#FFFFFF" stroke="#1C4578" stroke-width="6"/>
+    <path d="M986 194A24 24 0 0 1 1032 182Q1016 190 986 194Z" fill="#1C4578"/>
+    <path d="M974 346V260Q974 226 1010 226Q1046 226 1046 260V346Z" fill="#1C4578"/>
+    <path d="M984 254L944 222" stroke="#1C4578" stroke-width="13" stroke-linecap="round"/>
+    <!-- su boleto: ÚNICO AMARILLO -->
+    <g transform="rotate(-14 930 206)">
+      <rect x="896" y="184" width="68" height="42" rx="6" fill="#F0B443"/>
+      <line x1="944" y1="190" x2="944" y2="220" stroke="#132B41" stroke-width="2.5" stroke-dasharray="3 5" opacity=".55"/>
+      <g fill="#132B41" opacity=".5">
+        <rect x="906" y="196" width="28" height="6" rx="3"/>
+        <rect x="906" y="208" width="20" height="6" rx="3"/>
+      </g>
+    </g>
+  </g>
+</svg>

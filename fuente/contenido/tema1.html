@@ -1,0 +1,680 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título: el del DI (P45), con el numeral en el eyebrow y la cursiva del Word
+             (INSTITUCION §2). Sin lead: este DI no trae propósito del tema; el primer párrafo va como cuerpo. -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Arquitecturas de <em>software</em> modernas</h1>
+      </header>
+
+      <p data-reveal>Conviene comenzar por ordenar el vocabulario, porque en esta materia la imprecisión terminológica tiene consecuencias económicas. Un <strong>estilo arquitectónico</strong> es un conjunto de decisiones estructurales recurrentes que determinan cómo se distribuyen las responsabilidades de un sistema, cómo se comunican sus partes y cómo se despliega el resultado. No es una tecnología ni un marco de trabajo: es una forma de repartir el sistema y de asumir las consecuencias de ese reparto.</p>
+
+      <!-- Banner · fondo claro (catálogo): la negrilla es la parte que se enciende. -->
+      <div class="ova-banner ova-banner--claro" data-reveal>
+        <p class="ova-banner__frase">Cuando un proveedor ofrece «una arquitectura de microservicios», está ofreciendo, en rigor, <strong>un conjunto de compromisos sobre autonomía, complejidad operativa y consistencia de datos</strong>.</p>
+      </div>
+
+      <p data-reveal>Entenderlos antes de firmar es parte del oficio. Se retoma aquí el caso. Andes Travel opera hoy un sistema construido con arquitectura limpia, coherente internamente, con su dominio aislado de la infraestructura. Nada de eso se pone en duda. Lo que cambió es la organización: cuatro equipos, tres líneas de negocio y una cadencia de cambio que el despliegue único ya no absorbe. Ese es exactamente el punto en el que la conversación deja de ser sobre código y pasa a ser sobre fronteras.</p>
+
+      <section class="ua-seccion" id="tema1-1" data-reveal>
+        <h2 class="ua-seccion__titulo">1.1 Monolítica y microservicios</h2>
+      </section>
+
+      <p data-reveal>Una <strong>arquitectura monolítica</strong> es aquella en la que todo el sistema se construye, prueba y despliega como una sola unidad. Esta precisión importa porque la palabra «monolito» arrastra una connotación peyorativa que no le corresponde: un sistema puede ser monolítico y estar impecablemente estructurado, con módulos cohesivos, dependencias gobernadas y reglas de negocio aisladas ―exactamente lo que usted diseñó en la unidad 1―.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Importante».
+           EDITORIAL · icono decorativo (el Word no lo pide; el de «Importante» en gov-u01-irp). -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>El calificativo «monolítico» describe la unidad de despliegue, no la calidad interna del código.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Cuando esa disciplina interna es explícita y se verifica de forma automatizada, se habla de <strong>monolito modular</strong>: un único artefacto desplegable compuesto por módulos con fronteras declaradas, que se comunican por interfaces internas y no por acceso directo a las estructuras de datos del vecino.</p>
+      <p data-reveal>Una <strong>arquitectura de microservicios</strong>, en cambio, descompone el sistema en servicios que pueden desplegarse de forma independiente, modelados alrededor de un dominio de negocio y propietarios de su propio estado, que se comunican exclusivamente a través de la red mediante interfaces explícitas (Newman, 2021). Preste atención a las tres condiciones que contiene esa definición, porque cada una es exigente y las tres deben cumplirse simultáneamente.</p>
+
+      <!-- Tarjetas conectadas - clara (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota del Word
+           (cohete, maletín, base de datos con candado). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres condiciones que debe cumplir un microservicio</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--conectadas ova-tarjetas--claras" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:rocket-launch-outline"></iconify-icon></div>
+            <h4><strong>Independencia de despliegue</strong></h4>
+            <p>Un servicio puede liberarse a producción sin coordinar con los demás.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:briefcase-outline"></iconify-icon></div>
+            <h4><strong>Modelado alrededor del dominio de negocio</strong></h4>
+            <p>La frontera del servicio corresponde a una capacidad del negocio y no a una capa técnica: «gestión de reservas» es un servicio plausible, «servicio de acceso a datos» no lo es.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:database-lock-outline"></iconify-icon></div>
+            <h4><strong>Propiedad del estado</strong></h4>
+            <p>Ningún otro servicio lee ni escribe directamente la base de datos de un servicio; si necesita ese dato, lo pide por la interfaz publicada.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etiquetas en línea del Word («Profundización conceptual.», «Importante.», «Error frecuente.», «Criterio de
+           aceptación.», «Ejercicio desarrollado.», «Alternativa textual en español.»): párrafo con su negrilla, sin
+           recuadro (arquitecto, 2026-11-25, gov-u01-irp). -->
+      <p data-reveal><strong>Profundización conceptual.</strong> No confunda <em>bounded context</em> con microservicio. El primero es una frontera semántica y de modelo: determina dónde un lenguaje y unas reglas de negocio mantienen coherencia. El segundo es una decisión de implementación y despliegue que puede materializar una frontera de dominio, pero no la descubre por sí mismo. Por ello, la secuencia profesional es delimitar el modelo y sus responsabilidades antes de decidir qué parte merece autonomía de despliegue.</p>
+      <p data-reveal>Note la consecuencia de la tercera condición, que conecta este tema con el resultado de aprendizaje. Si cada servicio posee su estado, el esquema de datos deja de ser un asunto global y pasa a ser una decisión local de cada servicio. Eso resuelve un problema ―el acoplamiento por base de datos compartida― y crea otro: mantener coherente la información que interesa a más de un servicio. Todo el tercer tema de esta unidad se ocupa de ese segundo problema.</p>
+      <p data-reveal>Conviene ahora poner los dos estilos frente a frente, no en abstracto sino contra los atributos de calidad que la unidad 1 le enseñó a especificar. La comparación tiene sentido únicamente en esos términos: ningún estilo es mejor, cada uno favorece unos atributos a costa de otros.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 1 con Nota y Fuente; sin cursiva en Nota y Fuente (ova:extras, al final).
+           En celular se desliza (KIT-012). -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 1</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Comparación entre monolito modular y microservicios según el atributo de calidad comprometido</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Atributo de calidad</strong></th><th><strong>Monolito modular</strong></th><th><strong>Microservicios</strong></th><th><strong>Qué decide la elección</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Modificabilidad interna</td><td>Alta si las fronteras entre módulos se verifican de forma automatizada</td><td>Alta dentro de cada servicio; los cambios que cruzan servicios exigen coordinación de contratos</td><td>Si los cambios habituales caen dentro de un módulo, el monolito ya resuelve</td></tr>
+            <tr><td>Autonomía de despliegue</td><td>Baja: todo el sistema se libera junto</td><td>Alta: cada servicio libera según su propio ritmo</td><td>Número de equipos que deben liberar en paralelo</td></tr>
+            <tr><td>Escalabilidad</td><td>Se escala el artefacto completo, incluidas las partes que no lo requieren</td><td>Se escala el servicio que lo necesita</td><td>Asimetría real de la carga entre partes del sistema</td></tr>
+            <tr><td>Aislamiento de fallos</td><td>Un fallo en un módulo puede comprometer el proceso completo</td><td>Un fallo queda contenido si el llamante lo maneja</td><td>Criticidad diferenciada entre capacidades del negocio</td></tr>
+            <tr><td>Consistencia de datos</td><td>Transacción local: la base de datos garantiza la invariante</td><td>Consistencia eventual entre servicios, con compensaciones explícitas</td><td>Cuántas invariantes cruzan las fronteras propuestas</td></tr>
+            <tr><td>Complejidad operativa</td><td>Un artefacto, un despliegue, una traza de ejecución</td><td>Despliegue, observabilidad, mensajería y seguridad distribuidos</td><td>Madurez operativa del equipo y presupuesto de infraestructura</td></tr>
+            <tr><td>Tiempo de diagnóstico de incidentes</td><td>Una sola traza y un solo registro de eventos</td><td>Requiere trazabilidad distribuida y correlación de identificadores</td><td>Capacidad instalada de monitoreo</td></tr>
+            <tr><td>Heterogeneidad tecnológica</td><td>Limitada al artefacto único</td><td>Cada servicio puede usar su propia tecnología</td><td>Existencia de una necesidad técnica real, no de preferencia</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La columna final indica el dato que debe revisarse para decidir; ninguna fila se resuelve por preferencia estética. La comparación asume un monolito con disciplina modular verificada, no un sistema sin fronteras internas.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Newman (2021), Richards y Ford (2020) y Bass et al. (2021).</p>
+      </figure>
+
+      <p data-reveal><strong>Profundización conceptual.</strong> Una decisión entre monolito modular y microservicios debe tratarse como una hipótesis arquitectónica que puede verificarse. El criterio no es solo describir ventajas: hay que declarar qué problema se espera resolver, qué atributo de calidad debería mejorar, qué costo adicional se acepta y qué evidencia permitirá confirmar o refutar el beneficio. Esta formulación convierte la elección arquitectónica en una decisión trazable y no en una preferencia tecnológica.</p>
+      <p data-reveal>Analice la tabla con atención, porque encierra el criterio profesional de todo el tema. La única fila en la que los microservicios ofrecen algo que el monolito modular no puede ofrecer de ninguna manera es la <strong>autonomía de despliegue</strong>. Todo lo demás ―modularidad, cohesión, reglas aisladas, pruebas rápidas― se consigue dentro de un monolito bien construido, y a un costo operativo mucho menor.</p>
+      <p data-reveal><strong>Importante.</strong> Es fundamental considerar que la migración a microservicios se justifica cuando el problema que duele es de <strong>acoplamiento de ciclos de entrega</strong>, no de calidad interna del código. Si varios equipos deben coordinar cada liberación, si una corrección urgente en un área obliga a reprobar todo el sistema, o si una capacidad crítica no puede escalarse sin escalar el resto, existe un argumento. Si en cambio el dolor es código desordenado, reglas duplicadas o pruebas lentas, la división en servicios no lo resolverá: lo distribuirá. Un desorden repartido en doce repositorios es considerablemente más caro de corregir que el mismo desorden concentrado en uno.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-29). Concepto: «Un desorden
+           repartido en doce repositorios es considerablemente más caro de corregir que el mismo desorden concentrado
+           en uno»; va después del párrafo que ilustra. EDITORIAL · el pie y el texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-desorden-repartido.svg" alt="A la izquierda, un solo repositorio, dibujado como una caja, con una madeja enredada dentro. Una flecha lleva a la derecha, donde la misma madeja sigue igual de enredada, ahora repartida en doce cajas de borde amarillo: los hilos cruzan de una caja a otra." />
+        <figcaption>El mismo desorden, concentrado en un repositorio y repartido en doce: dividir no lo resuelve, lo distribuye.</figcaption>
+      </figure>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Dato con evidencia», con su Fuente dentro del bloque.
+           Icono de la Nota del Word (gráfico de barras). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>Lenarduzzi, Lomio, Saarimäki y Taibi (2020) monitorearon durante varios años la deuda técnica de una pequeña y mediana empresa que extrajo cinco procesos de negocio de su sistema monolítico como microservicios, midiéndola con una herramienta de análisis estático y complementando la medición con un estudio cualitativo entre los miembros de la compañía. El resultado fue matizado y resulta instructivo: la migración redujo la deuda técnica en el largo plazo, pero cada nuevo microservicio produjo primero un incremento temporal, y solo después de un periodo relativamente corto la deuda comenzó a crecer más lentamente que en el sistema monolítico. La lectura profesional es doble. Por un lado, la promesa de mantenibilidad tiene respaldo empírico. Por otro, existe un valle inicial que hay que atravesar: si su organización evalúa el resultado de la migración a los tres meses, concluirá que empeoró. Planifique el horizonte de evaluación antes de comenzar, y acuérdelo por escrito con la gerencia.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Lenarduzzi et al. (2020).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Conviene detenerse en la alternativa que la industria redescubrió en los últimos años y que en el ecosistema regional resulta con frecuencia la respuesta correcta: el <strong>monolito modular</strong>. La palabra «modular» solo significa algo si la modularidad se comprueba, y un monolito modular disciplinado tiene tres rasgos verificables.</p>
+
+      <!-- Tarjetas con icono - izquierda (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota del Word
+           (enchufe, flechas con marca de verificación, tabla con candado). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres rasgos verificables de un monolito modular</strong></h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:power-plug-outline"></iconify-icon></div>
+            <h4><strong>Interfaz explícita</strong></h4>
+            <p>Cada módulo expone una interfaz explícita y oculta sus estructuras internas.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:source-branch-check"></iconify-icon></div>
+            <h4><strong>Dependencias verificadas</strong></h4>
+            <p>Las dependencias entre módulos están declaradas y se verifican de forma automatizada en la construcción, con reglas del tipo «el módulo de facturación no puede depender del módulo de postventa».</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:table-lock"></iconify-icon></div>
+            <h4><strong>Tablas propias</strong></h4>
+            <p>Cada módulo posee su propio conjunto de tablas y ningún otro las consulta, aunque todas vivan en la misma base física.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El segundo rasgo es la misma familia de comprobación que usted aplicó en la unidad 1 a la regla de dependencia, ahora entre módulos horizontales. El tercero es el más incómodo de sostener y el más valioso, porque convierte una eventual división en servicios en un trabajo de semanas en lugar de años.</p>
+
+      <!-- Foto decorativa (catálogo) · 02_img del diseñador, sin pie (el Word no trae «Pie:»). DISEÑO: la foto ya viene
+           enmarcada por el diseñador (esquinas redondeadas y un sol en la esquina): va tal como llegó, con la variante
+           «tal cual» (ova:extras, al final). Texto alternativo literal de Accesibilidad_imagenes.docx. -->
+      <figure class="ova-foto-ancha ova-foto-ancha--tal-cual" data-reveal>
+        <img src="assets/img/curso/02_img_arquitecturaeingenieriadesoftware.webp"
+             alt="Equipo de profesionales trabajando en desarrollo de software, con una persona señalando código de programación en un monitor y otra utilizando una tableta digital, junto a notas adhesivas de colores." />
+      </figure>
+
+      <p data-reveal>La implicación estratégica conviene plantearla ante la gerencia con claridad: construir un monolito modular no es renunciar a los microservicios, es prepararse para ellos al costo más bajo posible. Las fronteras se descubren, se prueban y se corrigen dentro de un único artefacto, donde equivocarse cuesta una refactorización; cuando una frontera demuestra estabilidad durante varios ciclos de cambio y aparece una razón concreta para desplegarla por separado, el servicio se extrae casi mecánicamente. La secuencia inversa convierte cada error de delimitación en una migración de datos entre bases, coordinación entre equipos y periodo de doble escritura.</p>
+      <p data-reveal>Hay, además, situaciones en las que la recomendación profesional es no dividir, y conviene enunciarlas porque un arquitecto debe poder decir que no.</p>
+
+      <!-- Carrusel (catálogo): «Tarjeta N» no se muestra. Llamado: «Instrucción:» del Word. Con cuatro tarjetas y tres
+           por vista en escritorio, las flechas que nombra el llamado existen (sin data-ova-visibles).
+           EDITORIAL · los iconos, decorativos (el Word no los pide). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cuatro situaciones en las que conviene no dividir</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--tarjetas" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:scale-balance"></iconify-icon><h4><strong>Ausencia de asimetría real</strong></h4><p>Si toda la carga crece y decrece junta, escalar un servicio por separado no ahorra nada.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:account-group-outline"></iconify-icon><h4><strong>Un solo equipo</strong></h4><p>Con un solo equipo, la autonomía de despliegue no tiene beneficiario.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:map-search-outline"></iconify-icon><h4><strong>Dominio poco conocido</strong></h4><p>Dividir exige saber dónde están las fronteras, y en un negocio que el equipo apenas comprende esas fronteras cambiarán varias veces.</p></div>
+          <div class="ova-carrusel__slide"><iconify-icon icon="mdi:wallet-outline"></iconify-icon><h4><strong>Presupuesto de operación limitado</strong></h4><p>Si la organización no puede sostener el costo mensual de mensajería, observabilidad y entornos, la arquitectura distribuida degradará hasta volverse frágil.</p></div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>Hay un factor que rara vez se discute en los manuales técnicos y que en la práctica decide el éxito de estas decisiones: la estructura de la organización. Conway lo formuló hace más de medio siglo.</p>
+
+      <!-- Cita tipo 2 - fondo claro (catálogo): «Autor:» no se muestra; la raya la pone la pieza. -->
+      <figure class="ova-cita ova-cita--tipo2" data-reveal>
+        <blockquote><p>Las organizaciones que diseñan sistemas tienden a producir diseños que replican su propia estructura de comunicación.</p></blockquote>
+        <figcaption>— Paráfrasis de Melvin E. Conway (1968)</figcaption>
+      </figure>
+
+      <p data-reveal>Se trata de una fuente fundacional que se incorpora porque formuló el principio que hoy se conoce como ley de Conway y porque ninguna formulación posterior la ha sustituido. Su consecuencia práctica es incómoda y liberadora a la vez: si usted define cuatro servicios, pero mantiene un único equipo que trabaja sobre los cuatro, obtendrá cuatro artefactos que se despliegan juntos.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-29). Concepto: «si usted define
+           cuatro servicios, pero mantiene un único equipo que trabaja sobre los cuatro, obtendrá cuatro artefactos que
+           se despliegan juntos»; va después del párrafo que ilustra. EDITORIAL · el pie y el texto alternativo no
+           vienen del DI. Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-se-despliegan-juntos.svg" alt="Un único equipo de tres personas empuja una sola carretilla. Sobre ella van cuatro cajas distintas, cada una con su figura: círculo, cuadrado, triángulo y rombo. Una correa amarilla las amarra a las cuatro, que salen juntas." />
+        <figcaption>Cuatro servicios y un único equipo que trabaja sobre los cuatro: cuatro artefactos que se despliegan juntos.</figcaption>
+      </figure>
+      <p data-reveal>En Andes Travel, la pregunta previa a cualquier división técnica es si la empresa está dispuesta a asignar equipos estables a capacidades de negocio ―ventas, operación de servicios turísticos, facturación― o si seguirá organizando el trabajo por proyectos transversales.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo).
+           EDITORIAL · icono decorativo (el Word no lo pide; el de gov-u01-irp). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al evaluar una migración, tenga en cuenta una condición que suele decidir el resultado: la <strong>capacidad operativa instalada</strong>. Un sistema distribuido exige, como mínimo, despliegue automatizado por servicio, registro centralizado de eventos, trazabilidad distribuida con correlación de identificadores entre llamadas, monitoreo de la salud de cada servicio y una estrategia de gestión de configuración y secretos. Si su organización no tiene esas capacidades hoy, adquirirlas es parte del costo de la decisión y debe estimarse antes, no descubrirse después. Una recomendación fundada en la experiencia: construya primero esas capacidades sobre el monolito, donde el costo de aprender es bajo, y divida después. La secuencia inversa produce equipos que depuran incidentes distribuidos sin herramientas para hacerlo.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Cuando la decisión de dividir está tomada y justificada, el procedimiento importa tanto como la decisión. La forma responsable no es la reescritura completa ―que suspende la evolución del negocio durante meses y concentra el riesgo en un único evento de corte― sino la extracción progresiva. El patrón de <strong>estrangulamiento</strong>, descrito por Newman (2021) como estrategia de referencia para modernizar sistemas heredados, consiste en interceptar las llamadas dirigidas a una capacidad del sistema existente y redirigirlas gradualmente hacia un servicio nuevo, hasta que la implementación antigua deja de recibir tráfico y puede retirarse.</p>
+      <p data-reveal>El procedimiento, aplicado al caso, admite una secuencia estable.</p>
+
+      <!-- Acordeón numerado (catálogo): «Paso N» no se muestra; el número lo pone el componente. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>El patrón de estrangulamiento aplicado a Andes Travel</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada paso para conocer su contenido.</p>
+      <div class="ova-acordeon ova-acordeon--numerado" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">1</span> <strong>Seleccione la capacidad a extraer</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Use dos criterios combinados: que tenga fronteras de negocio reconocibles y que su extracción produzca un beneficio comprobable. En Andes Travel, la consulta de disponibilidad cumple ambos: es una capacidad nombrable y concentra el pico de carga de temporada alta.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">2</span> <strong>Corte las dependencias de datos</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Identifique qué tablas usa esa capacidad, quién más las escribe y qué reglas de integridad las gobiernan; este paso es el más laborioso y el que suele subestimarse.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">3</span> <strong>Introduzca un punto de intercepción</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Ubíquelo en el borde del sistema, de modo que permita enrutar el tráfico hacia la implementación antigua o la nueva.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">4</span> <strong>Implemente el servicio nuevo</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Dótelo de su propio almacenamiento y mantenga durante un periodo la escritura simultánea en ambos lados, comparando resultados sin exponerlos todavía al usuario.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">5</span> <strong>Traslade el tráfico de lectura</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Hágalo de manera gradual y medible, con capacidad de revertir en minutos.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">6</span> <strong>Retire la implementación antigua</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Elimine el código muerto; omitir este paso deja a la organización manteniendo dos sistemas, que es el peor resultado posible.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Error frecuente.</strong> En la adopción de microservicios es frecuente encontrar el <strong>monolito distribuido</strong>: un conjunto de servicios que, pese a estar separados en repositorios y contenedores, comparten la misma base de datos, deben desplegarse en el mismo momento y fallan en cadena cuando uno de ellos se cae.</p>
+
+      <!-- Lista numerada con icono (catálogo): el número lo pone el componente. Iconos de la Nota del Word
+           (signo de pregunta, alerta, lupa, escudo). EDITORIAL · el icono mdi concreto. -->
+      <ol class="ova-numerada ova-numerada--icono" data-reveal>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">01</span><iconify-icon class="ova-numerada__icono" icon="mdi:help-circle-outline"></iconify-icon></div>
+          <p><strong>Por qué ocurre. </strong>Casi siempre porque la división se hizo por capas técnicas o por conveniencia organizativa, sin cortar las dependencias de datos ni definir contratos estables entre servicios.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">02</span><iconify-icon class="ova-numerada__icono" icon="mdi:alert-outline"></iconify-icon></div>
+          <p><strong>Consecuencias. </strong>Son severas: se paga la complejidad operativa de un sistema distribuido sin obtener autonomía alguna, y los incidentes se vuelven más difíciles de diagnosticar porque el fallo cruza procesos.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">03</span><iconify-icon class="ova-numerada__icono" icon="mdi:magnify"></iconify-icon></div>
+          <p><strong>Cómo se detecta. </strong>Con tres preguntas: ¿puede liberarse este servicio sin liberar ningún otro?, ¿tiene su propio almacenamiento?, ¿sigue funcionando de manera degradada cuando su vecino no responde? Tres respuestas negativas describen un monolito con más infraestructura.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">04</span><iconify-icon class="ova-numerada__icono" icon="mdi:shield-outline"></iconify-icon></div>
+          <p><strong>Cómo se corrige. </strong>Volviendo al trabajo de fronteras: delimitar contextos, asignar propiedad de datos y establecer contratos.</p>
+        </li>
+      </ol>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Un servicio extraído cumple el estándar esperado solo si cumple, en su totalidad, estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Se libera a producción sin requerir la liberación simultánea de ningún otro.</li>
+        <li>Ningún componente externo lee ni escribe su almacenamiento: todo acceso ocurre por su interfaz publicada.</li>
+        <li>Su contrato está versionado y al menos una prueba automatizada lo verifica desde el punto de vista del consumidor.</li>
+        <li>Degrada de manera controlada cuando una de sus dependencias no responde, y ese comportamiento está probado.</li>
+        <li>Emite registros y métricas correlacionables con las peticiones que lo originaron.</li>
+        <li>La implementación anterior de esa capacidad fue retirada del sistema.</li>
+      </ul>
+
+      <p data-reveal>Si el primer criterio no se cumple, lo que existe es un módulo desplegado aparte, no un microservicio.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio le permite pasar de la comparación conceptual de estilos arquitectónicos a una decisión argumentada sobre un caso empresarial. La atención se centra en reconocer el problema que realmente justifica una extracción, estimar el costo operativo y definir cómo comprobaría, posteriormente, que la decisión produjo el beneficio esperado.</p>
+
+      <!-- Slider de pasos (catálogo): «Paso N:» no se muestra; el número lo pone el componente. Sin imágenes: el texto
+           ocupa todo el ancho (guía del catálogo). Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Decida si conviene extraer una capacidad como microservicio</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> Andes Travel recibe 18 000 consultas diarias de disponibilidad, pero el resto del sistema mantiene una carga estable. Tres equipos deben liberar cambios de ventas, operación y postventa, y una corrección en disponibilidad obliga hoy a desplegar todo el sistema.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Identifique el dolor dominante</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Compruebe la frontera de negocio</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Verifique la asimetría</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Estime lo que falta</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Concluya con una métrica</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Identifique el dolor dominante</strong></h4>
+                  <p>Las 18 000 consultas diarias señalan una posible asimetría, pero no describen el pico ni el costo actual. El despliegue conjunto, en cambio, sí evidencia una cadencia de cambio acoplada.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Compruebe la frontera de negocio</strong></h4>
+                  <p>Proponga una frontera de disponibilidad vinculada a Operación, manteniendo allí la decisión autoritativa de comprometer cupo.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Verifique la asimetría</strong></h4>
+                  <p>Compare optimizar el módulo con extraer una lectura independiente.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Estime lo que falta</strong></h4>
+                  <p>La extracción será una hipótesis condicionada a medir el pico y a contar con despliegue, monitoreo y recuperación.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Concluya con una métrica</strong></h4>
+                  <p>Para verificar la hipótesis, registre qué cambios se liberan sin desplegar el resto y la latencia de consulta con la misma carga antes y después. No invente presupuesto, umbrales ni resultados.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> La decisión no se fundamenta en que los microservicios sean «modernos»: identifica el problema, explicita el beneficio esperado, declara el costo operativo y define al menos una métrica de validación.</p>
+      <p data-reveal>El siguiente recurso presenta una explicación técnica sobre separación de servicios y comunicación en sistemas distribuidos. Úselo para contrastar la idea de autonomía con las condiciones operativas que debe asumir una organización.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word (https://commons.wikimedia.org/wiki/File:DevSummit2016-Service-oriented-architecture.webm),
+           incrustado con el reproductor de Commons (?embedplayer=yes; arquitecto, 2026-11-29), mismo marco que el de
+           Vimeo. «Instrucción:» y «Leyenda:» no se muestran; sin «Video N.», que el Word no trae.
+           EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:DevSummit2016-Service-oriented-architecture.webm?embedplayer=yes" title="Service-oriented architecture" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Wikimedia Developer Summit. (2016). <em>Service-oriented architecture</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Alternativa textual en español.</strong> Separar componentes no garantiza liberar cada uno por separado. Revise quién modifica los datos, cómo cambian los contratos y qué sucede si una dependencia falla. En Andes Travel, registre una capacidad candidata, el beneficio esperado y el costo operativo. Proponga una comprobación antes y después de la extracción, con la misma carga o tipo de cambio. Explique también qué condición haría preferible mantener el módulo.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para reflexionar» (dorado). Solo el párrafo que sigue al título
+           va en el recuadro. EDITORIAL · icono decorativo (el Word no lo pide; el de gov-u01-irp). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--reflexion">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:head-question-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para reflexionar</strong></h4>
+            <p>¿Qué diferencia existe entre separar componentes y conseguir autonomía real de despliegue y operación?</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Contraste la idea presentada con el caso de la unidad, con el video o con la alternativa textual, y registre una decisión, una condición de uso y un riesgo que deba verificarse antes de adoptarla.</p>
+      <p data-reveal>Definidas las fronteras, elija la comunicación según el comportamiento requerido. Una llamada sincrónica permite obtener una respuesta inmediata y exige manejar disponibilidad y tiempo de espera. Los eventos propagan hechos sin esperar a todos los consumidores, pero introducen desfase, duplicados y recuperación. Ambos mecanismos pueden coexistir.</p>
+
+      <section class="ua-seccion" id="tema1-2" data-reveal>
+        <h2 class="ua-seccion__titulo">1.2 <em>Event-driven</em> y CQRS</h2>
+      </section>
+
+      <p data-reveal>Cuando los componentes ya tienen fronteras claras, falta decidir cómo se comunican. En el siguiente video se explica qué es una arquitectura orientada a eventos, qué propiedades tiene un evento de dominio y en qué se diferencia de un comando.</p>
+
+      <!-- Video (catálogo) · Vimeo, enlace del Word. «Instrucción:» y «Leyenda:» no se muestran; sin «Video N.», que el
+           Word no trae; la leyenda va sin punto final, como en el Word. EDITORIAL · el title del iframe sale de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://player.vimeo.com/video/1248913951" title="Arquitectura orientada a eventos: hechos, eventos de dominio y comandos" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          Arquitectura orientada a eventos: hechos, eventos de dominio y comandos
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Profundización conceptual.</strong> Conviene distinguir evento de dominio de evento de integración. Ambos representan hechos, pero el primero pertenece al modelo de un contexto y puede permanecer dentro de su frontera; el segundo se publica para que otro contexto o sistema pueda reaccionar. La distinción importa porque publicar un evento de integración convierte su esquema en un contrato entre consumidores y, por tanto, exige gobernar compatibilidad, versionado y ciclo de retiro.</p>
+      <p data-reveal>Los componentes que se comunican por eventos se organizan en dos topologías que conviene distinguir porque implican decisiones distintas de gobierno. En la topología de <strong>coreografía</strong>, cada componente publica sus eventos en un canal y los interesados se suscriben; no existe un componente que conozca el proceso completo, y la lógica del flujo emerge de la suma de reacciones. En la topología de <strong>orquestación</strong>, un componente coordinador conoce la secuencia del proceso, invoca a los participantes en el orden previsto y decide qué hacer ante cada resultado. Ambas son legítimas; la elección depende de qué se privilegie.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 2 -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 2</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Coreografía y orquestación: criterios de selección y consecuencias</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Criterio</strong></th><th><strong>Coreografía</strong></th><th><strong>Orquestación</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Quién conoce el proceso</td><td>Nadie en su totalidad; emerge de las suscripciones</td><td>El componente coordinador, de manera explícita</td></tr>
+            <tr><td>Acoplamiento entre participantes</td><td>Bajo: cada uno conoce solo los eventos que le interesan</td><td>Medio: el coordinador conoce a todos los participantes</td></tr>
+            <tr><td>Facilidad para incorporar un participante nuevo</td><td>Alta: basta suscribirlo al evento existente</td><td>Media: exige modificar el coordinador</td></tr>
+            <tr><td>Visibilidad del estado del proceso</td><td>Baja: requiere reconstruirla a partir de trazas</td><td>Alta: el coordinador mantiene el estado del proceso</td></tr>
+            <tr><td>Diagnóstico ante fallo parcial</td><td>Difícil: hay que seguir la cadena de reacciones</td><td>Directo: el coordinador registra en qué paso se detuvo</td></tr>
+            <tr><td>Manejo de compensaciones</td><td>Distribuido entre los participantes</td><td>Centralizado en el coordinador</td></tr>
+            <tr><td>Cuándo conviene</td><td>Procesos de pocos pasos, con participantes que reaccionan de forma independiente</td><td>Procesos de negocio largos, con orden estricto y necesidad de auditar el avance</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Ambas topologías pueden coexistir en un mismo sistema: es habitual coreografiar notificaciones y actualizaciones secundarias, y orquestar el proceso central del negocio.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Richards y Ford (2020) y Richardson (s. f.).</p>
+      </figure>
+
+      <p data-reveal>Hasta aquí el planteamiento resulta atractivo. Conviene ahora examinar el reverso, porque comunicar por eventos traslada a su equipo un conjunto de problemas que en una llamada local resolvía el lenguaje de programación.</p>
+
+      <!-- Tarjetas con icono - izquierda (catálogo): igual que las de 1.1. Iconos de la Nota del Word (sobre con flechas
+           circulares, flechas cruzadas, documento con reloj). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres problemas que traslada la comunicación por eventos</strong></h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:email-sync-outline"></iconify-icon></div>
+            <h4><strong>La entrega</strong></h4>
+            <p>Los intermediarios de mensajería habituales garantizan entrega al menos una vez, no exactamente una vez: ante un fallo de red o un reinicio, un mensaje puede repetirse.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:shuffle-variant"></iconify-icon></div>
+            <h4><strong>El orden</strong></h4>
+            <p>Salvo que se configure explícitamente, dos eventos publicados en secuencia pueden llegar en orden inverso.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:file-clock-outline"></iconify-icon></div>
+            <h4><strong>La evolución del contrato</strong></h4>
+            <p>El evento que usted publica hoy será consumido durante años por componentes que no controla; cambiar su estructura sin cuidado rompe a consumidores que ni siquiera sabía que existían.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Importante. </strong>Es necesario considerar que, si la entrega es al menos una vez, entonces <strong>la idempotencia del consumidor no es opcional</strong>. Un consumidor idempotente produce el mismo resultado, aunque procese el mismo evento varias veces. Esto no se logra con buena voluntad sino con diseño: incorpore un identificador único a cada evento, registre en el consumidor los identificadores ya procesados y descártelos al recibirlos de nuevo, o bien diseñe la operación para que sea naturalmente repetible ―fijar un estado a un valor es idempotente; incrementar un contador no lo es―. El costo de omitir esta precaución es concreto y aparece tarde: cupos descontados dos veces, comprobantes duplicados ante la administración tributaria y conciliaciones manuales al cierre del mes. Al deduplicar, registre el identificador del mensaje y el cambio local en la misma transacción, con una restricción que impida procesar dos veces ese identificador. Para efectos externos, como pagos, utilice la clave idempotente o el mecanismo de consulta que admita el proveedor y gestione resultados inciertos. Fijar un estado evita duplicados solo si también se controla que un mensaje antiguo no sobrescriba uno posterior.</p>
+      <p data-reveal>Sobre la evolución del contrato conviene ser igualmente explícito, porque es donde más equipos se equivocan al inicio. Un evento es una interfaz pública y debe tratarse como tal. La regla práctica consiste en evolucionar solo de manera compatible: agregar campos opcionales está permitido; eliminar campos, renombrarlos o cambiar su significado, no. Cuando el cambio es inevitable, se publica una versión nueva del evento y se mantienen ambas durante un periodo de transición acordado, con fecha de retiro comunicada a los consumidores.</p>
+      <p data-reveal>Este es también el momento de decidir qué información viaja dentro del evento.</p>
+
+      <!-- Comparativo (catálogo), neutro -->
+      <h3 class="ova-rotulo" data-reveal><strong>Cuánta información debe transportar un evento</strong></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Evento «delgado»</strong></span>
+          <p>Solo transporta identificadores. Obliga al consumidor a consultar al emisor y reintroduce el acoplamiento temporal que se quería evitar.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Evento «grueso»</strong></span>
+          <p>Transporta todo el estado. Acopla a los consumidores a la estructura interna del emisor.</p>
+        </div>
+      </div>
+
+      <p data-reveal>El punto intermedio razonable es transportar los datos que el negocio considera parte del hecho ―en ReservaConfirmada, el identificador de la reserva, el <em>tour</em>, la fecha, el canal, el número de pasajeros y el monto― y dejar fuera lo que solo interesa al emisor.</p>
+      <p data-reveal>Con este instrumental es posible abordar el segundo componente del subtema: <strong>CQRS</strong>, por <em>Command Query Responsibility Segregation</em> o segregación de responsabilidades entre comandos y consultas. Este patrón separa el modelo utilizado para modificar el estado del sistema del modelo empleado para consultar la información. En su forma básica, la separación se realiza a nivel de código: los modelos de escritura y lectura son distintos, pero pueden compartir la misma base de datos. En una implementación más completa, ambos modelos pueden utilizar almacenamientos independientes: uno optimizado para ejecutar comandos y proteger las invariantes del negocio, y otro diseñado para responder consultas de manera eficiente. En este último caso, la información del modelo de lectura se actualiza mediante la propagación de los cambios generados en el lado de escritura, lo que puede introducir un desfase temporal y exige gestionar la consistencia eventual.</p>
+
+      <!-- Foto decorativa (catálogo) · 03_img del diseñador, sin pie; tal como llegó (ova:extras, al final).
+           Texto alternativo literal de Accesibilidad_imagenes.docx. -->
+      <figure class="ova-foto-ancha ova-foto-ancha--tal-cual" data-reveal>
+        <img src="assets/img/curso/03_img_arquitecturaeingenieriadesoftware.webp"
+             alt="Persona utilizando un teléfono móvil con pantalla táctil, mientras interactúa con el dispositivo en un espacio interior iluminado por luz natural." />
+      </figure>
+
+      <p data-reveal><strong>Ambas modalidades aplican CQRS</strong>; la elección depende de los requisitos de rendimiento, escalabilidad, complejidad operativa y consistencia del sistema.</p>
+      <p data-reveal><strong>Profundización conceptual.</strong> CQRS tampoco implica, por definición, microservicios, <em>event sourcing</em> ni dos bases de datos físicas. Su núcleo es separar las responsabilidades de escritura y lectura; la separación de almacenamiento es una opción que se adopta cuando existe una razón medible. Por ello, antes de introducir sincronización entre modelos, debe demostrarse la asimetría que la justifica y acordarse la tolerancia de consistencia del modelo de lectura.</p>
+      <p data-reveal>La justificación de CQRS no es la elegancia sino la <strong>asimetría</strong>. Existen sistemas en los que las consultas y las modificaciones difieren radicalmente en volumen, en forma o en ambos. En Andes Travel, la consulta de disponibilidad de <em>tours</em> se ejecuta miles de veces por hora en temporada alta y necesita una vista plana y rápida; la confirmación de una reserva ocurre mucho menos, pero debe verificar cupo, tarifa vigente y condiciones del contrato de la agencia. Forzar ambos usos sobre el mismo modelo obliga a comprometer uno de los dos: o el modelo de dominio se contamina con estructuras pensadas para la lectura, o la consulta paga el costo de navegar un modelo diseñado para proteger invariantes.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta» (amarillo), el mismo aspecto que en 1.1.
+           EDITORIAL · icono decorativo. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al aplicar CQRS, tenga en cuenta que <strong>no es una decisión para todo el sistema sino para un contexto específico</strong>. Aplicarlo de forma generalizada multiplica los modelos, los mapeos y los caminos de sincronización sin beneficio proporcional, y deja al equipo manteniendo vistas que nadie consulta. El criterio operativo es el siguiente: aplique CQRS donde exista asimetría demostrada ―una diferencia de al menos un orden de magnitud en el volumen de consultas frente a las modificaciones, o una necesidad de consulta que el modelo de escritura no puede servir sin distorsionarse― y conserve la solución directa en el resto. Conviene además una advertencia terminológica: CQRS no es <em>event sourcing</em>. Este último consiste en almacenar la secuencia de eventos como fuente de verdad del estado y reconstruir el estado a partir de ella; suele combinarse con CQRS, pero son decisiones independientes y cada una tiene su propio costo.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Cuando el modelo de lectura vive en un almacenamiento distinto, aparece de inmediato la consecuencia que debe declararse por escrito: el modelo de lectura está <strong>desactualizado</strong> durante un intervalo. Ese intervalo no es un defecto a ocultar sino un parámetro a acordar. En el caso de la disponibilidad de <em>tours</em>, el negocio puede aceptar que la vista se actualice con un retraso de pocos segundos, siempre que la confirmación de la reserva verifique el cupo contra el modelo de escritura antes de comprometerlo.</p>
+      <p data-reveal>Ese es precisamente el patrón correcto: <strong>consultar sobre la vista, decidir sobre el modelo autoritativo</strong>. Ofrecer disponibilidad aproximada es aceptable; confirmar una venta sobre un dato aproximado, no.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Error frecuente» (rosado). Icono de la Nota del Word
+           (equis en un círculo). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--error">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:close-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Error frecuente</strong></h4>
+            <p>En la comunicación por eventos es frecuente encontrar el <strong>comando disfrazado de evento</strong>: mensajes nombrados en pasado que en realidad instruyen a un destinatario conocido, del tipo ReservaLista publicado con el propósito explícito de que el módulo de facturación emita el comprobante. Ocurre porque el equipo adopta la mensajería como tecnología sin adoptar el cambio de modelo que la acompaña, y porque publicar resulta más cómodo que definir un contrato de invocación. Las consecuencias aparecen al cabo de unos meses: el emisor comienza a asumir que el consumidor existe y que reaccionará de una manera determinada, el flujo del negocio queda escrito en ningún lugar y cualquier cambio en el consumidor obliga a modificar al emisor. Se detecta con una pregunta simple: si nadie estuviera suscrito a este mensaje, ¿el emisor estaría equivocado? Si la respuesta es afirmativa, se trata de un comando y debe modelarse como tal, con destinatario explícito. Se corrige separando los dos vocabularios: comandos con nombre imperativo y destinatario conocido, eventos con nombre en pasado y sin expectativa sobre quién los recibe.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Un contrato de evento cumple el estándar esperado solo si cumple estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>El nombre expresa un hecho consumado del negocio, en pasado, con el lenguaje de los interesados y no con el vocabulario técnico del emisor.</li>
+        <li>Incluye un identificador único que permite descartar duplicados y una marca temporal del momento en que ocurrió el hecho.</li>
+        <li>Transporta los datos que el negocio considera parte del hecho, sin exponer estructuras internas del emisor.</li>
+        <li>Su esquema está versionado y documentado en un lugar accesible para los consumidores actuales y futuros.</li>
+        <li>Existe una política declarada de compatibilidad y de retiro de versiones.</li>
+        <li>El emisor lo publica de forma atómica con el cambio de estado que lo produjo, de modo que no pueda ocurrir uno sin el otro.</li>
+      </ul>
+
+      <p data-reveal>El último criterio tiene una solución técnica precisa, la publicación transaccional, que se trabajará en el subtema 3.2.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Aquí se practica el diseño de un contrato de evento que pueda evolucionar sin perder consumidores y que soporte la realidad de una entrega potencialmente repetida. El propósito no es solo redactar un mensaje, sino tomar decisiones explícitas sobre identidad, compatibilidad e idempotencia.</p>
+
+      <!-- Slider de pasos (catálogo): igual que el de 1.1. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Diseñe un contrato de evento idempotente</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> Después de confirmar una reserva, Andes Travel debe informar a Facturación y Postventa. El intermediario puede entregar el mismo mensaje más de una vez y los consumidores evolucionarán de manera independiente.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Nombre el hecho en pasado</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Incluya identidad y versión</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Seleccione los datos necesarios</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Defina la conducta ante duplicados</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Prevea la evolución</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Nombre el hecho en pasado</strong></h4>
+                  <p>Proponga ReservaConfirmada. El nombre en pasado no sustituye comprobar que el hecho realmente ocurrió.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Incluya identidad y versión</strong></h4>
+                  <p>Agregue un identificador único, la marca temporal y la versión del esquema: eventId, occurredAt y schemaVersion.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Seleccione los datos necesarios</strong></h4>
+                  <p>Incluya reservaId, salidaId y los datos que exige el contrato publicado, para que el consumidor no tenga que consultar al emisor. Evite datos personales sin finalidad.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Defina la conducta ante duplicados</strong></h4>
+                  <p>Confirme primero la reserva y registre el mensaje en la salida durable de la misma transacción. Cada consumidor guarda eventId y su efecto local de forma atómica; un duplicado no repite la operación. Ante un efecto externo, use una clave idempotente cuando el proveedor la admita y concilie resultados inciertos.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Prevea la evolución</strong></h4>
+                  <p>Los cambios compatibles se verifican con pruebas de consumidores; para un cambio incompatible se acuerda una versión nueva y el retiro de la anterior.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> El contrato representa un hecho y no una instrucción, contiene un identificador único, admite evolución compatible y el consumidor puede procesarlo de forma idempotente.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Póngase a prueba». Icono de la Nota del Word (destornillador).
+           EDITORIAL · el icono mdi concreto. Solo el párrafo que sigue al título va en el recuadro; el caso va fuera. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>Aplique los criterios de selección de estilo arquitectónico y de comunicación por eventos para tomar una decisión de diseño. Esta práctica es formativa y no forma parte de ninguna actividad calificada.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El gerente de tecnología de Andes Travel propone dividir el sistema en ocho servicios: reservas, tarifas, facturación, clientes, notificaciones, reportes, autenticación y disponibilidad. Los cuatro equipos de desarrollo permanecerán organizados por proyecto, de modo que cualquiera de ellos puede tocar cualquier servicio. La base de datos actual seguirá siendo compartida durante la primera etapa, «para no frenar el negocio». Se implementará mensajería asincrónica entre todos los servicios. Con esa información, determine:</p>
+
+      <!-- Lista numerada básica (catálogo): el número lo pone el componente -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Cuáles de las ocho divisiones propuestas corresponden a capacidades del negocio y cuáles a capas técnicas.</li>
+        <li>Qué condición de la definición de microservicio incumple la propuesta y qué consecuencia tendrá en el primer trimestre.</li>
+        <li>Qué efecto tendrá la estructura de equipos sobre las fronteras resultantes.</li>
+        <li>Qué contrapropuesta formularía, indicando cuál sería el primer servicio a extraer y con qué criterio lo eligió.</li>
+      </ol>
+
+      <p data-reveal>Contraste su respuesta con la Tabla 1 y con los criterios de aceptación de este tema antes de continuar.</p>
+      <p data-reveal>Usted ya dispone del repertorio de estilos y conoce sus costos. Lo que falta es el criterio para trazar las fronteras, y ese criterio no es técnico: proviene del lenguaje con el que el negocio describe su propio trabajo. De eso trata el tema siguiente, que constituye el núcleo conceptual de la unidad.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Clasificar (catálogo): va después del párrafo que la anuncia, en el orden del Word. Llamado: «Instrucción:» del
+           Word. Las zonas llevan el nombre literal de cada categoría (sin los dos puntos); el « · » del Word separa los
+           elementos y no se muestra; van intercalados para que el ejercicio no quede resuelto. Sin «Acierto:» ni «Error:»
+           en el Word: la retroalimentación es la del componente. EDITORIAL · los iconos de las zonas. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Coreografía u orquestación</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Lleve cada elemento a la categoría que le corresponde.</p>
+      <div class="ova-dnd" data-reveal>
+        <div class="ova-dnd__bank">
+          <div class="ova-dnd__bank-title">Banco</div>
+          <button type="button" class="ova-dnd__item" data-ova-correct="coreografia">Nadie en su totalidad; emerge de las suscripciones</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="orquestacion">El componente coordinador, de manera explícita</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="coreografia">Bajo: cada uno conoce solo los eventos que le interesan</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="orquestacion">Medio: el coordinador conoce a todos los participantes</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="coreografia">Alta: basta suscribirlo al evento existente</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="orquestacion">Media: exige modificar el coordinador</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="coreografia">Distribuido entre los participantes</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="orquestacion">Centralizado en el coordinador</button>
+        </div>
+        <div class="ova-dnd__zones">
+          <div class="ova-dnd__zone" data-ova-target="coreografia"><h4><button type="button" class="ova-dnd__target"><iconify-icon icon="mdi:broadcast" style="color:var(--c-acento);"></iconify-icon> <strong>Coreografía</strong></button></h4><div class="ova-dnd__items"></div></div>
+          <div class="ova-dnd__zone" data-ova-target="orquestacion"><h4><button type="button" class="ova-dnd__target"><iconify-icon icon="mdi:sitemap-outline" style="color:var(--c-info);"></iconify-icon> <strong>Orquestación</strong></button></h4><div class="ova-dnd__items"></div></div>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/gov-u02-ddd · tema1). No toca el motor ni la piel.
+
+     DISEÑO · Foto decorativa tal como llegó del diseñador (02_img y 03_img), que ya trae su marco y su sol: sin la
+     mordida con sol, la estrella ni los cuadros de la piel, y sin recortarla a franja (la variante de gov-u01-irp,
+     gov-u01-dcc y gov-u03-dcc, aprobada por el arquitecto el 2026-11-22). */
+  .ova-foto-ancha--tal-cual::before,
+  .ova-foto-ancha--tal-cual::after { content: none; }
+  .ova-foto-ancha--tal-cual img {
+    height: auto; max-height: none;
+    object-fit: contain;
+    border-radius: 0;
+  }
+/* Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en cursiva) hasta KIT-022 #9 */
+.ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+
+  /* Revisión del diagramador, aprobada por el arquitecto (2026-11-29). Las tres son de la piel de Andina y quedan
+     como candidatas a REQ AND-*; aquí, solo para esta pantalla. */
+  /* Cita tipo 2: aire con los párrafos vecinos (ritmo de 40 px); estaba a 0 px del párrafo siguiente. */
+  .ova-cita--tipo2 { margin-top: 40px; margin-bottom: 40px; }
+  /* En celular los cuadros de remate de la cita no pisan el autor. */
+  @media (max-width: 720px) { .ova-cita--tipo2::after { right: 14px; bottom: 12px; } }
+  /* Cursiva del DI en títulos: Manrope no trae itálica y la inclinación sintética se come el espacio siguiente. */
+  .ua-seccion__titulo em { padding-right: .14em; }
+  /* Lupa de la ilustración colgada de la esquina en el celular, igual que en gov-u01-irp y en la introducción. Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

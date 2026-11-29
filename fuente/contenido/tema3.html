@@ -1,0 +1,639 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el numeral del tema; título literal del DI. Sin lead: el DI no trae propósito del tema (su tabla
+             «Contenido de la unidad» solo tiene N.º y Tema/subtema), como gov-u01-irp. Sin ilustración de apertura. -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Diseño de esquemas de datos a nivel de dominio</h1>
+      </header>
+
+      <p data-reveal>Conviene decir de entrada qué significa exactamente «esquema de datos a nivel de dominio», porque la expresión se presta a confusión. No se refiere al modelo físico ―tipos de columna, índices, particiones―, sino a la estructura lógica de la información tal como la exige el modelo de negocio: qué conjuntos de datos existen, quién es su propietario, qué relaciones son reales y cuáles son solo referencias. Esa estructura se deriva del modelo de dominio que usted acaba de construir, y su calidad determina si el sistema podrá dividirse o no. Un modelo de dominio impecable sobre un esquema de datos compartido produce servicios que no pueden desplegarse por separado.</p>
+      <p data-reveal>El esquema es donde <strong>las buenas intenciones del modelado se confirman o se desmienten</strong>. La Figura 2 muestra la cadena completa que recorre este tema y que deberá exponer en su caso.</p>
+
+      <!-- Imagen con leyenda (catálogo) · DESVIACIÓN DEL DI: el Word rotula «Figura» (arquitecto, 2026-11-29, como
+           gov-u01-irp y gov-u01-dcc). Texto alternativo oficial (Accesibilidad_imagenes.docx). «Vincular …» y «Leyenda:»
+           no se muestran. El Word no trae Nota ni Fuente para esta figura: no se añaden. -->
+      <figure class="ova-figura ova-figura--plana ova-figura--desliza" data-reveal>
+        <div class="ova-figura__hero ova-ampliada__lienzo">
+          <img src="assets/img/curso/02_fig_arquitecturaeingenieriadesoftware.webp"
+               alt="Escalera de cinco peldaños: lenguaje del negocio, contexto delimitado, agregado, esquema de datos y consistencia entre contextos." />
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Figura 2.</strong> <em>Cadena del diseño de datos a nivel de dominio.</em>
+        </figcaption>
+      </figure>
+
+      <section class="ua-seccion" id="tema3-1" data-reveal>
+        <h2 class="ua-seccion__titulo">3.1 Modelado del dominio para microservicios</h2>
+      </section>
+
+      <p data-reveal>El punto de partida es un patrón que condensa la exigencia de datos de esta arquitectura. El patrón <strong>base de datos por servicio</strong> establece que cada servicio posee su propio almacenamiento, al que ningún otro servicio accede directamente, de modo que el acoplamiento entre servicios quede limitado a sus interfaces publicadas (Richardson, s. f.). Su contrapartida tiene nombre propio en el mismo catálogo: la <strong>base de datos compartida</strong> se documenta explícitamente como antipatrón, porque reintroduce por la puerta de atrás el acoplamiento que la división pretendía eliminar.</p>
+      <p data-reveal>La razón es fácil de comprobar. Si dos servicios leen y escriben la misma tabla, entonces el esquema de esa tabla es un contrato entre ambos, pero un contrato invisible: no está versionado, no está documentado y nadie lo prueba. Cambiar una columna obliga a coordinar liberaciones, que es exactamente la condición que define a un microservicio y que aquí se incumple. Por eso, la propiedad del dato no es un detalle de implementación: es la condición estructural de toda la arquitectura.</p>
+      <p data-reveal>¿Cómo se pasa del agregado al esquema? Existe un conjunto de reglas de traducción bastante estable que funciona tanto en almacenamientos relacionales como documentales.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 6, con Nota y Fuente del DI (sin cursiva: ova:extras). Los identificadores
+           de la última columna van como texto llano y con la minúscula inicial del Word. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 6</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Reglas de traducción del modelo de dominio al esquema de datos</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Elemento del modelo</strong></th><th><strong>Traducción al esquema</strong></th><th><strong>Justificación</strong></th><th><strong>Aplicación en el caso</strong></th></tr></thead>
+          <tbody>
+          <tr><td>Agregado</td><td>Unidad de persistencia: una tabla por la raíz más las tablas de sus entidades internas, o un documento completo</td><td>La transacción abarca el agregado completo</td><td>salida con su tabla de asientos comprometidos</td></tr>
+          <tr><td>Raíz del agregado</td><td>Tabla o documento principal, con identificador estable y columna de versión</td><td>Permite control de concurrencia optimista</td><td>salida.version</td></tr>
+          <tr><td>Objeto de valor con un atributo</td><td>Columna de la tabla de la raíz</td><td>Carece de identidad propia</td><td>salida.capacidad</td></tr>
+          <tr><td>Objeto de valor compuesto</td><td>Columnas agrupadas con prefijo, o documento embebido</td><td>Se reemplaza completo, nunca por partes</td><td>reserva.importe_monto y reserva.importe_moneda</td></tr>
+          <tr><td>Objeto de valor en colección</td><td>Tabla dependiente sin identidad de negocio, o arreglo embebido</td><td>Su ciclo de vida es el de la raíz</td><td>Puntos de recojo de una salida</td></tr>
+          <tr><td>Referencia a otro agregado del mismo servicio</td><td>Columna con el identificador; clave foránea admisible</td><td>Ambos viven en la misma base</td><td>reserva.salida_id</td></tr>
+          <tr><td>Referencia a un agregado de otro servicio</td><td>Columna con el identificador; sin clave foránea</td><td>La integridad se mantiene por contrato, no por la base</td><td>comprobante.reserva_id</td></tr>
+          <tr><td>Dato de otro contexto necesario localmente</td><td>Copia local con marca de origen y de última actualización</td><td>Evita consultas sincrónicas en el camino crítico</td><td>Nombre del pasajero en Facturación</td></tr>
+          <tr><td>Evento de dominio publicado</td><td>Tabla de salida en la misma base, escrita en la misma transacción</td><td>Garantiza atomicidad entre cambio y publicación</td><td>outbox_eventos</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La ausencia de clave foránea entre servicios no es una omisión ni una concesión: es la consecuencia de que cada servicio pueda desplegarse y evolucionar por separado. La integridad se verifica mediante procesos de conciliación, no mediante restricciones del motor de datos.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Richardson (s. f.), Vernon (2013) y Newman (2021).</p>
+      </figure>
+
+      <p data-reveal>Conviene detenerse en las dos últimas filas, porque concentran las decisiones más delicadas y más frecuentemente mal resueltas.</p>
+      <!-- Etiqueta en línea, como el Word (arquitecto, 2026-11-25): párrafo con su etiqueta en negrilla, sin recuadro -->
+      <p data-reveal><strong>Importante.</strong> Es importante considerar que <strong>una clave foránea que cruza servicios es un acoplamiento de despliegue disfrazado de integridad referencial</strong>. El motor de datos exigirá que ambas tablas existan en el mismo esquema, que evolucionen coordinadamente y, en la práctica, que se migren juntas; el resultado es que los dos servicios comparten el mismo momento de liberación y dejan de ser independientes. La alternativa correcta no es renunciar a la integridad sino desplazarla: el identificador se conserva como referencia lógica, el servicio propietario publica los eventos que informan altas y bajas, y se ejecuta un proceso periódico de conciliación que detecta y reporta referencias rotas. Esa conciliación debe diseñarse y programarse desde el inicio, no improvisarse cuando aparezca la primera inconsistencia en producción.</p>
+      <p data-reveal>La fila sobre datos de otro contexto merece un desarrollo aparte porque contradice la formación relacional de la mayoría de los profesionales. En una arquitectura distribuida, <strong>la duplicación de datos es una decisión de diseño legítima y a menudo necesaria</strong>. El contexto de Facturación necesita el nombre y el documento del titular del comprobante; podría consultarlos al contexto de Ventas en cada emisión, pero eso ataría la facturación a la disponibilidad de Ventas y agregaría latencia al camino crítico. La alternativa es mantener una copia local, actualizada mediante eventos.</p>
+      <p data-reveal>Lo que convierte esa duplicación en una decisión profesional y no en un descuido es que se acompañe de tres declaraciones explícitas.</p>
+
+      <!-- Tarjetas con icono - izquierda (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota del Word (persona con
+           llave, ondas de transmisión, reloj de arena). EDITORIAL · el icono mdi concreto que traduce cada sugerencia. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres declaraciones que acompañan a todo dato duplicado</strong></h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:account-key-outline"></iconify-icon></div>
+            <h4><strong>Quién es el propietario</strong></h4>
+            <p>El contexto autorizado para modificar el dato.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:access-point"></iconify-icon></div>
+            <h4><strong>Cómo se propaga</strong></h4>
+            <p>El mecanismo por el cual el cambio llega a las copias.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:timer-sand"></iconify-icon></div>
+            <h4><strong>Qué ventana de desactualización acepta</strong></h4>
+            <p>El tiempo que el negocio tolera entre el cambio y su reflejo en la copia.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Datos personales replicados.</strong> Cuando se replique información personal, documente finalidad, base de tratamiento, acceso autorizado, retención y atención de derechos aplicables. Un identificador también puede ser dato personal si permite vincular a una persona. Centralice la coordinación de solicitudes e incidentes para localizar las copias y aplicar los controles pertinentes. Antes de tomar este ejemplo como obligación normativa, confirme los artículos y condiciones aplicables del D. S. 016-2024-JUS, incluida la portabilidad: aquí no se prescribe un plazo ni una exportación independiente de cada copia.</p>
+      <p data-reveal>El procedimiento completo para derivar el esquema de un servicio admite una secuencia estable.</p>
+
+      <!-- Acordeón numerado (catálogo): «Paso N» no se muestra; el número lo pone el componente. Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Siete pasos para derivar el esquema de un servicio</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada paso para conocer su contenido.</p>
+      <div class="ova-acordeon ova-acordeon--numerado" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">1</span> <strong>Parta del contexto y sus agregados</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Tome el contexto delimitado y su lista de agregados con las invariantes ya declaradas.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">2</span> <strong>Defina las unidades de persistencia</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Defina una unidad de persistencia por agregado y asigne a cada raíz un identificador estable, independiente de cualquier secuencia del motor de datos, y una columna de versión para el control de concurrencia.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">3</span> <strong>Resuelva los objetos de valor</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Represéntelos como columnas, columnas agrupadas o estructuras embebidas, sin otorgarles identidad propia.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">4</span> <strong>Convierta las asociaciones en referencias</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Convierta toda asociación hacia otro agregado en una referencia por identificador y elimine las claves foráneas que crucen fronteras de servicio.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">5</span> <strong>Decida sobre los datos de otros contextos</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Identifique los datos de otros contextos que este servicio necesita, decida para cada uno entre consulta en línea o copia local, y registre en una tabla de propiedad de datos quién es el dueño de cada uno.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">6</span> <strong>Agregue la tabla de salida de eventos</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Inclúyala en la base del servicio para publicar los hechos del dominio de forma atómica con el cambio de estado.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><span class="ova-acordeon__num">7</span> <strong>Diseñe la conciliación</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Diseñe los procesos que verificarán periódicamente la coherencia de las referencias y de las copias.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Contraejemplo.</strong> La siguiente situación le permite identificar una decisión de diseño equivocada y contrastarla con la aplicación adecuada.</p>
+
+      <!-- Pestañas verticales (catálogo): «Pestaña N» y «Título del contenido:» no se muestran; el título del contenido
+           encabeza el panel, sin negrilla (en el Word solo va en negrilla la etiqueta), como en gov-u01-irp tema2.
+           Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>La base de datos compartida «durante la primera etapa»</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--vertical" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>La propuesta</strong></button>
+          <button class="ova-tabs__btn"><strong>Las consecuencias</strong></button>
+          <button class="ova-tabs__btn"><strong>La alternativa adecuada</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><h4>Cuatro servicios sobre la base actual</h4><p>El equipo de Andes Travel decide dividir el sistema en cuatro servicios alineados con los cuatro contextos delimitados, lo cual es correcto, pero acuerda mantener la base de datos actual «durante la primera etapa, para no frenar el negocio»; cada servicio accederá únicamente a las tablas que le corresponden y se documentará esa asignación en una hoja de cálculo. La justificación resulta razonable en apariencia: evita una migración costosa y permite avanzar rápido.</p></div>
+          <div class="ova-tabs__panel"><h4>Problemas estructurales que aparecen pronto</h4><p>Como todas las tablas viven en el mismo esquema, cualquier cambio de estructura obliga a una migración coordinada y los cuatro servicios vuelven a liberarse juntos: se pierde la única ventaja que justificaba la división. Las claves foráneas heredadas atraviesan las fronteras acordadas y ningún acuerdo documental impide que un desarrollador con prisa consulte la tabla del vecino. Sin eventos de dominio, la comunicación se resuelve leyendo el estado ajeno, y ante la primera incidencia de rendimiento no habrá forma de escalar un servicio sin escalar la base compartida.</p></div>
+          <div class="ova-tabs__panel"><h4>Separar primero los datos</h4><p>La división debió comenzar por <strong>separar los datos</strong> ―aunque fuera manteniendo un único servicio mientras tanto―, porque la propiedad del almacenamiento es la condición estructural de la autonomía, y todo lo demás es reorganización de código.</p></div>
+        </div>
+      </div>
+
+      <!-- Remate del contraejemplo: va fuera de las pestañas, como cuerpo (arquitecto, 2026-11-29) -->
+      <p data-reveal>El propósito de este contraste no es descalificar el pragmatismo, que tiene su lugar, sino precisar dónde puede ejercerse. Posponer la división del código es barato; posponer la división de los datos vacía de contenido la decisión arquitectónica completa.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Dato con evidencia». Icono de la Nota del Word (gráfico de barras).
+           EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>El siguiente dato permite dimensionar cuánto de este trabajo puede delegarse en métodos automáticos y cuánto sigue dependiendo del juicio del arquitecto. Martínez Saucedo, Rodríguez, Gomes Rocha y Pereira dos Santos (2025) realizaron un estudio de mapeo sistemático sobre la migración de sistemas monolíticos a microservicios, publicado en <em>Information and Software Technology</em>, y concluyeron que el campo aún requiere más investigación para alcanzar una técnica general e independiente de la tecnología que permita descomponer sistemas monolíticos. La lectura profesional es directa: pese a la proliferación de herramientas que prometen identificar servicios analizando el código, las dependencias o el esquema de datos existente, no existe todavía un procedimiento automático confiable. Esos instrumentos pueden ayudar a diagnosticar acoplamientos, pero la decisión sobre dónde trazar una frontera sigue proviniendo del lenguaje del negocio y de las invariantes, que es precisamente lo que esta unidad le ha entregado.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Martínez Saucedo et al. (2025).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Queda una pregunta práctica que todo equipo formula en este punto: si cada servicio posee sus datos y nadie consulta la base del vecino, ¿cómo se responde una consulta que necesita información de tres contextos? Por ejemplo, la pantalla de atención de Andes Travel que debe reunir, en un solo lugar, los datos comerciales de la reserva, el estado del cupo y la situación del comprobante. Existen dos respuestas legítimas y una tercera que debe descartarse.</p>
+
+      <!-- Tarjetas con foto y descripción (catálogo): «Tema:», «Tarjeta N ·», «Imagen sugerida:», «Vincular …» y
+           «Descripción:» no se muestran. Fotos del diseñador (05, 06 y 07), con su texto alternativo oficial
+           (Accesibilidad_imagenes.docx). ERRORES-ORIGEN F3: la foto 05 y su texto alternativo no muestran lo que pide
+           «Imagen sugerida»; van como llegaron (arquitecto, 2026-11-29). -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres respuestas a una consulta que cruza contextos</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--foto" data-reveal>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/05_img_arquitecturaeingenieriadesoftware.webp" alt="Computadora portátil con una interfaz digital de notificaciones y mensajes, relacionada con la gestión de comunicaciones y alertas en un sistema de software." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Composición de interfaces</strong></h4>
+            <p>Un componente en el borde del sistema invoca a los tres servicios propietarios y combina sus respuestas. Es simple, no duplica datos y mantiene intacta la propiedad, a costa de latencia acumulada y disponibilidad compuesta.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/06_img_arquitecturaeingenieriadesoftware.webp" alt="Persona utilizando una computadora portátil para consultar una plataforma digital de viajes y turismo, con opciones de servicios, destinos y planificación de experiencias turísticas." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Modelo de lectura dedicado</strong></h4>
+            <p>Una vista que se mantiene actualizada consumiendo los eventos de los tres contextos y responde la consulta en una sola operación. Su costo es la duplicación y el retraso.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/07_img_arquitecturaeingenieriadesoftware.webp" alt="Monitor de computadora con un mensaje de error de servicio no disponible, representado por una cruz roja y un botón para reintentar, en un entorno de trabajo con carpetas y documentos." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Consulta directa a las tablas (se descarta)</strong></h4>
+            <p>Consultar directamente las tablas de los tres servicios desde un componente de reportes reproduce el antipatrón de base de datos compartida. Si se necesitan reportes que crucen todos los contextos, publique los eventos hacia un almacenamiento analítico separado.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Entre las dos primeras alternativas, <strong>componga mientras pueda, materialice cuando deba</strong>: la composición no introduce estado nuevo y, por tanto, no introduce una fuente de inconsistencia.</p>
+      <p data-reveal><strong>Error frecuente.</strong> En el diseño de esquemas para microservicios es frecuente encontrar la <strong>consulta directa a la base del vecino</strong>, habitualmente introducida como excepción temporal para resolver un reporte urgente o una pantalla que necesita datos de dos contextos.</p>
+
+      <!-- Lista numerada básica (catálogo); el número lo pone la pieza -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li><strong>Por qué ocurre.</strong> Porque el acceso es técnicamente posible ―las credenciales suelen estar disponibles― y porque el costo aparente es nulo frente a la alternativa de definir un contrato.</li>
+        <li><strong>Consecuencias.</strong> Se manifiestan en el siguiente cambio de esquema: el servicio propietario modifica una columna, la consulta ajena falla y el incidente se atribuye a un servicio que nunca fue informado de que alguien dependía de su estructura interna.</li>
+        <li><strong>Cómo se detecta.</strong> Revisando qué credenciales de base de datos utiliza cada servicio y auditando las consultas por origen; en un sistema sano, cada base acepta conexiones de un solo servicio.</li>
+        <li><strong>Cómo se previene.</strong> Separando físicamente las credenciales y los esquemas desde el primer día, de modo que la violación resulte imposible y no solo desaconsejada.</li>
+      </ol>
+
+      <p data-reveal><strong>Para tener en cuenta.</strong> Al diseñar el esquema de cada servicio, tenga en cuenta que <strong>la elección del tipo de almacenamiento debe justificarse por el modelo y no por la tendencia</strong>. Un agregado con estructura anidada y acceso siempre por su raíz se persiste con naturalidad en un almacenamiento documental; un contexto con consultas analíticas y relaciones estables entre entidades del mismo servicio se sirve mejor con un motor relacional; un modelo de lectura que responde una consulta específica y de alto volumen puede vivir en una estructura desnormalizada. La libertad tecnológica que ofrece la arquitectura de microservicios es real, pero cada motor adicional agrega operación, respaldo, monitoreo y personal capacitado. Una recomendación fundada: adopte por defecto el motor que su equipo ya opera con solvencia y justifique por escrito cada excepción con el requisito que la motiva, del mismo modo en que registró sus decisiones arquitectónicas en la unidad 1.</p>
+      <p data-reveal><strong>Criterio de aceptación.</strong> El esquema de datos de un servicio cumple el estándar esperado solo si cumple estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Cada unidad de persistencia corresponde a un agregado del modelo y no a una tabla heredada del sistema anterior.</li>
+        <li>Ninguna clave foránea cruza la frontera del servicio, y las referencias externas se expresan mediante identificadores.</li>
+        <li>Una tabla de propiedad de datos declara, para cada dato replicado, su contexto propietario, cómo se propaga el cambio y qué ventana de desactualización acepta el negocio.</li>
+        <li>Ningún componente externo posee credenciales de acceso al almacenamiento del servicio.</li>
+        <li>Los datos personales replicados están justificados uno por uno, y cada copia figura en el registro de accesos y en la política de retención.</li>
+        <li>Al menos un proceso de conciliación programado verifica la coherencia de las referencias y reporta las discrepancias.</li>
+      </ul>
+
+      <p data-reveal>Si el cuarto criterio no se cumple, la autonomía del servicio es nominal y el esquema deberá corregirse antes de continuar.</p>
+      <p data-reveal><strong>Profundización conceptual.</strong> «Propiedad del dato» no significa necesariamente una base física independiente por cada servicio. Lo esencial es que exista una frontera clara de escritura y responsabilidad: el servicio propietario decide cómo persiste y modifica su información, mientras los demás acceden mediante contratos. Esta precisión permite distinguir la autonomía de datos de una decisión concreta de infraestructura.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Este ejercicio conecta DDD con la persistencia: parte de un agregado ya modelado y enseña cómo derivar un esquema respetando la propiedad del dato. También permite practicar cómo resolver necesidades de consulta sin cruzar directamente la frontera de almacenamiento de otro contexto.</p>
+
+      <!-- Slider de pasos (catálogo). «Paso N:» no se muestra: el número lo pone el componente. Sin «Imagen sugerida»:
+           el texto ocupa todo el ancho. Llamado literal del Word. Los identificadores van como texto llano. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Derive el esquema desde el modelo de dominio</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> El contexto de Operación posee el agregado Salida, con asientos y asignaciones. Ventas necesita conocer la disponibilidad, pero no puede leer directamente las tablas de Operación.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Identifique raíz y entidades</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Derive tablas o documentos</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Asigne la propiedad</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Diseñe el contrato de lectura</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Declare qué es eventual</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Identifique raíz y entidades</strong></h4>
+                  <p>La raíz es Salida; sus entidades internas son los compromisos de asiento.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Derive tablas o documentos</strong></h4>
+                  <p>Operación conserva salida(id, capacidad, estado, version) y compromiso_asiento(salida_id, numero_asiento, reserva_id, estado). Esta es una propuesta de esquema, no una exigencia de implementación.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Asigne la propiedad</strong></h4>
+                  <p>La relación de salida_id es interna a Operación; reserva_id es una referencia lógica a Ventas, sin clave foránea.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Diseñe el contrato de lectura</strong></h4>
+                  <p>Ventas consulta un contrato ObtenerDisponibilidad(salidaId) o mantiene una proyección mediante hechos publicados por Operación. Si usa proyección, propone una ventana y la marca como supuesto a validar con el negocio.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Declare qué es eventual</strong></h4>
+                  <p>La confirmación siempre se solicita a Operación, que comprueba el cupo en su transacción. El estado local y el registro del mensaje se guardan juntos; se prevén reintentos y conciliación de proyecciones.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> Cada dato tiene propietario, ningún servicio consulta la base de otro y la estrategia de lectura declara explícitamente la ventana de eventualidad y su mecanismo de conciliación cuando aplica.</p>
+      <p data-reveal>Con la propiedad de los datos resuelta aparece la última pregunta de la unidad, y es la más exigente: si cada servicio posee su estado y las transacciones ya no abarcan el sistema completo, ¿cómo se garantiza que un proceso de negocio que atraviesa varios contextos termine en un estado coherente?</p>
+
+      <section class="ua-seccion" id="tema3-2" data-reveal>
+        <h2 class="ua-seccion__titulo">3.2 Consistencia entre <em>bounded contexts</em></h2>
+      </section>
+
+      <p data-reveal>La consistencia transaccional local protege las invariantes de la operación según el aislamiento y el control de concurrencia elegidos. No garantiza por sí sola que todas las réplicas o servicios presenten el mismo estado al mismo tiempo. Con propagación eventual pueden aparecer versiones distintas; el diseño debe precisar qué operaciones toleran ese desfase y cómo se recuperan.</p>
+      <p data-reveal>Dentro del agregado proteja las invariantes de su operación. Entre agregados o servicios evalúe si se admite propagación eventual y con qué condiciones. Para una regla que no admite retraso, mantenga una decisión autoritativa y revise la frontera o la coordinación necesaria antes de distribuir escrituras.</p>
+      <p data-reveal>La consistencia eventual no es una propiedad que el sistema adquiere por usar mensajería, sino <strong>un acuerdo con el negocio</strong> que debe explicitarse en tres términos.</p>
+
+      <!-- Tarjetas conectadas - clara (catálogo): «Tarjeta N» no se muestra. Iconos de la Nota del Word (cronómetro,
+           persona frente a una pantalla, flechas que se unen). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Tres términos del acuerdo de consistencia eventual</strong></h3>
+      <div class="ova-tarjetas ova-tarjetas--conectadas ova-tarjetas--claras" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:timer-outline"></iconify-icon></div>
+            <h4><strong>Ventana aceptable</strong></h4>
+            <p>Cuánto tiempo puede transcurrir entre el hecho y su reflejo en el otro contexto, expresado con una cifra ―treinta segundos, cinco minutos, el cierre del día― y no con un adverbio.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:monitor-account"></iconify-icon></div>
+            <h4><strong>Comportamiento durante la ventana</strong></h4>
+            <p>Qué ve el usuario y qué operaciones quedan bloqueadas mientras el sistema converge.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:call-merge"></iconify-icon></div>
+            <h4><strong>Procedimiento de conciliación</strong></h4>
+            <p>Cómo se detecta y se corrige una divergencia que no se resolvió sola.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Sin estos tres elementos, la consistencia eventual se convierte en una excusa técnica para inconsistencias sin dueño.</p>
+      <p data-reveal><strong>Importante.</strong> Es importante considerar que <strong>existen invariantes que no admiten eventualidad</strong>, y confundirlas con las que sí la admiten produce daños que el sistema no puede reparar por sí mismo. En Andes Travel, el cupo de una salida pertenece a esa categoría: si dos servicios comprometen asientos de manera independiente y se concilia al cierre del día, el resultado es un pasajero sin asiento en el punto de recojo. Lo mismo ocurre con el saldo disponible en operaciones financieras y con las reglas de cumplimiento normativo que la organización debe poder acreditar en todo momento. Cuando una invariante de ese tipo aparece, la respuesta correcta no es sofisticar la compensación sino <strong>rediseñar la frontera</strong>: llevar los objetos que participan en la invariante al mismo agregado y, por tanto, al mismo servicio. Una frontera que obliga a compensar un daño irreparable está mal trazada, y ninguna tecnología de mensajería corrige ese error de modelado.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-29). Concepto: «Importante.» de 3.2, «el resultado es un pasajero sin asiento en el punto de recojo»; dibuja el resultado, no el mecanismo;
+           va después del párrafo que ilustra. EDITORIAL · el pie y el texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-pasajero-sin-asiento.svg" alt="Un bus detenido en el punto de recojo, con la puerta cerrada: en cada una de sus seis ventanas se ve a un pasajero sentado. Afuera, junto al poste del punto de recojo, un pasajero más espera de pie con su maleta y muestra un boleto amarillo: no hay asiento para él." />
+        <figcaption>El bus de la salida va completo y en el punto de recojo queda un pasajero sin asiento.</figcaption>
+      </figure>
+      <p data-reveal>Con esa salvedad establecida, corresponde abordar el mecanismo con el que se coordinan los procesos que legítimamente atraviesan varios contextos. Una <strong>saga</strong> es una secuencia de transacciones locales, cada una ejecutada dentro de un servicio, en la que cada paso publica un evento que desencadena el siguiente y donde, ante un fallo, se ejecutan transacciones de <strong>compensación</strong> que deshacen los efectos de los pasos ya completados (Richardson, s. f.).</p>
+      <p data-reveal>La saga sustituye a la transacción distribuida, que en una arquitectura de servicios autónomos resulta inviable porque exige que todos los participantes permanezcan bloqueados hasta que el más lento termine. Las dos formas de implementar una saga corresponden a las dos topologías que usted ya conoce.</p>
+
+      <!-- Comparativo (catálogo), neutro -->
+      <h3 class="ova-rotulo" data-reveal><strong>Dos formas de implementar una saga</strong></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Saga coreografiada</strong></span>
+          <p>Cada participante reacciona a los eventos de los demás, sin que nadie conozca el proceso completo.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Saga orquestada</strong></span>
+          <p>Un componente coordinador mantiene el estado del proceso e indica a cada participante qué hacer.</p>
+        </div>
+      </div>
+
+      <p data-reveal>Para procesos de negocio largos, con orden estricto y necesidad de auditar en qué paso se encuentra cada caso, la orquestación es preferible: concentra la lógica del flujo en un lugar identificable y hace observable el avance.</p>
+      <p data-reveal>A continuación, se presenta el proceso central de Andes Travel diseñado como saga orquestada, porque es el artefacto que condensa todo lo trabajado en la unidad.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 7, con Nota y Fuente del DI. La columna «Paso» es del Word. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 7</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Saga de confirmación de reserva del caso Andes Travel Perú S.A.C.</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead><tr><th><strong>Paso</strong></th><th><strong>Contexto responsable</strong></th><th><strong>Transacción local</strong></th><th><strong>Evento publicado</strong></th><th><strong>Compensación si falla un paso posterior</strong></th></tr></thead>
+          <tbody>
+          <tr><td>1</td><td>Ventas</td><td>Registra la reserva en estado pendiente con la tarifa aplicada</td><td>ReservaRegistrada</td><td>Marca la reserva como no concretada y libera el código</td></tr>
+          <tr><td>2</td><td>Operación de Servicios</td><td>Compromete los asientos en la salida, verificando la capacidad</td><td>CupoComprometido</td><td>Libera los asientos y los devuelve a disponibilidad</td></tr>
+          <tr><td>3</td><td>Ventas</td><td>Registra el pago recibido y confirma la reserva</td><td>PagoRegistrado y ReservaConfirmada</td><td>Registra la devolución según la política comercial vigente</td></tr>
+          <tr><td>4</td><td>Facturación</td><td>Genera el comprobante electrónico y lo encola para transmisión</td><td>ComprobanteGenerado</td><td>Emite nota de crédito; el comprobante original no se elimina</td></tr>
+          <tr><td>5</td><td>Operación de Servicios</td><td>Asigna el punto de recojo y agrega al pasajero a la lista de embarque</td><td>PasajeroAsignado</td><td>Retira al pasajero de la lista y libera el punto asignado</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> El paso 2 antecede al cobro deliberadamente: comprometer el cupo antes de cobrar evita vender un asiento inexistente, y su compensación ―liberar asientos― es barata y completa. El paso 4, en cambio, no admite compensación simétrica, y esa asimetría condiciona el orden de toda la secuencia.</p>
+        <p class="ova-apa-tabla__nota"><strong>Fuente:</strong> elaboración propia a partir de Richardson (s. f.) y Newman (2021).</p>
+      </figure>
+
+      <p data-reveal>Analice la nota de la tabla, porque contiene el criterio más importante del subtema. Las compensaciones <strong>no son simétricas</strong>: no todo paso puede deshacerse. Liberar un asiento devuelve el sistema exactamente al estado anterior. Emitir una nota de crédito, en cambio, no elimina el comprobante original: deja en la contabilidad y ante la administración tributaria un rastro de dos documentos, con las obligaciones de transmisión y los plazos que usted trabajó en la unidad 1. Un correo enviado al pasajero no puede recuperarse.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave» -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>Ordene la saga de modo que <strong>los pasos reversibles ocurran primero y los irreversibles al final</strong>.</p>
+        </div>
+      </div>
+
+      <p data-reveal>El punto a partir del cual el proceso ya no puede deshacerse se denomina <strong>punto de no retorno</strong> y debe estar identificado de manera explícita en el diseño, porque determina hasta dónde puede cancelarse automáticamente un caso y a partir de dónde se requiere intervención humana.</p>
+      <p data-reveal>Queda pendiente un problema técnico que atraviesa toda saga y que se anunció en el tema 1. Cada paso debe hacer dos cosas: modificar su base de datos y publicar un evento. Si se hacen por separado, existe una ventana en la que el sistema puede fallar entre ambas: el cupo quedó comprometido, pero nadie se enteró, o peor, se publicó un evento de un cambio que la base terminó revirtiendo. La solución estándar es el patrón de <strong>publicación transaccional mediante tabla de salida</strong>, conocido como <em>transactional outbox</em>: el servicio escribe el evento en una tabla de su propia base, dentro de la misma transacción que modifica el estado, y un proceso independiente lee esa tabla y publica los eventos en el intermediario de mensajería (Richardson, s. f.). Así, el cambio y el evento son atómicos, porque comparten transacción; y la publicación se vuelve reintentable, lo que a su vez implica que los consumidores recibirán duplicados y deberán ser idempotentes, exactamente como se advirtió en el tema 1.</p>
+      <p data-reveal><strong>Para tener en cuenta.</strong> Al diseñar una saga, tenga en cuenta que <strong>la observabilidad del proceso es parte del diseño y no una tarea posterior</strong>. Un proceso de negocio que atraviesa cinco contextos y se resuelve en pasos asíncronos deja de ser visible para el personal de operaciones: cuando un cliente llame preguntando por su reserva, alguien debe poder responder en qué paso está y por qué se detuvo. Prevea desde el inicio tres elementos: un identificador de correlación que acompañe a todos los eventos del mismo caso, un registro del estado del proceso consultable por el personal de atención, y una alerta automática para los casos que superen la ventana acordada sin completarse. Una recomendación fundada en la experiencia: construya esa consulta de estado antes de poner la saga en producción, porque después de la primera incidencia el equipo la construirá igual, pero bajo presión y sin diseño.</p>
+
+      <!-- Ilustración de cuerpo (.ova-ilustracion), aprobada por el arquitecto (2026-11-29). Concepto: «Para tener en cuenta.» de 3.2, «alguien debe poder responder en qué paso está y por qué se detuvo»; los pasos no llevan nombre, no repite la Tabla 7;
+           va después del párrafo que ilustra. EDITORIAL · el pie y el texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-en-que-paso-esta.svg" alt="A la izquierda, un cliente llama por teléfono y en su globo aparece su reserva junto a un signo de pregunta. A la derecha, una persona de atención, con auriculares, señala una pantalla con esa misma reserva y su proceso en cinco pasos: los tres primeros están completados, el cuarto es amarillo y está en pausa, con una nota debajo, y el quinto sigue vacío." />
+        <figcaption>Un cliente llama preguntando por su reserva y el personal de atención consulta en qué paso está y por qué se detuvo.</figcaption>
+      </figure>
+      <p data-reveal>Corresponde ahora el procedimiento de diseño. Construir una saga admite una secuencia que conviene seguir en este orden.</p>
+
+      <!-- Ruta en zigzag - numerada (catálogo): «Paso N» no se muestra; el número lo pone el componente. Ocho pasos,
+           con el rótulo del Word (arquitecto, 2026-11-29). -->
+      <h4 class="ova-rotulo" data-reveal><strong>Ocho pasos para diseñar una saga</strong></h4>
+      <ol class="ova-ruta ova-ruta--texto" data-reveal>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">1</span>
+          <div class="ova-ruta__texto"><h4><strong>Describa el proceso</strong></h4><p>Divídalo en pasos con el lenguaje ubicuo y asigne cada paso a un contexto propietario.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">2</span>
+          <div class="ova-ruta__texto"><h4><strong>Identifique transacción y evento</strong></h4><p>Para cada paso, la transacción local que ejecuta y el evento que publica al completarse.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">3</span>
+          <div class="ova-ruta__texto"><h4><strong>Defina y clasifique compensaciones</strong></h4><p>Completa (devuelve al estado anterior), parcial (deja rastro) o inexistente.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">4</span>
+          <div class="ova-ruta__texto"><h4><strong>Reordene la secuencia</strong></h4><p>Lleve lo más tarde posible los pasos de compensación inexistente o parcial, y marque el punto de no retorno.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">5</span>
+          <div class="ova-ruta__texto"><h4><strong>Acuerde la ventana máxima</strong></h4><p>Con el negocio: cuánto puede durar el proceso y qué ocurre cuando se supera.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">6</span>
+          <div class="ova-ruta__texto"><h4><strong>Elija la topología</strong></h4><p>Coreografía u orquestación según la Tabla 2; si orquesta, defina dónde vive el estado del proceso.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">7</span>
+          <div class="ova-ruta__texto"><h4><strong>Diseñe idempotencia y publicación</strong></h4><p>La idempotencia de cada participante y la publicación transaccional de cada evento.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">8</span>
+          <div class="ova-ruta__texto"><h4><strong>Especifique la conciliación</strong></h4><p>Cómo se detectarán los casos atascados y quién es responsable de resolverlos.</p></div>
+        </li>
+      </ol>
+
+      <p data-reveal><strong>Error frecuente.</strong> En el diseño de procesos distribuidos es frecuente encontrar la <strong>compensación imposible</strong>: sagas cuyo diseño supone que cualquier paso puede deshacerse, y que en producción descubren que un efecto ya salió del sistema. Ocurre porque el modelo mental de la transacción de base de datos ―donde revertir es gratuito y completo― se traslada sin ajuste al mundo distribuido, y porque los pasos irreversibles suelen ser los más visibles para el negocio y por eso se colocan temprano en la secuencia. Las consecuencias son concretas: comprobantes emitidos por ventas que no se concretaron, correos de confirmación de servicios que no se prestarán y conciliaciones manuales al cierre del periodo. Se detecta construyendo la tabla de compensaciones y clasificando cada fila; si alguna compensación es inexistente y su paso no está al final, el diseño requiere corrección. Se previene con dos medidas combinadas: reordenar la secuencia y convertir los efectos irreversibles en efectos diferidos, de modo que el comprobante se genere en estado preparado y solo se transmita cuando el proceso supere el punto de no retorno.</p>
+      <p data-reveal><strong>Criterio de aceptación.</strong> Una saga cumple el estándar esperado solo si cumple estos seis criterios.</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo), la misma de 3.1 -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Cada paso tiene un contexto propietario, una transacción local acotada y un evento declarado.</li>
+        <li>Cada paso explica su compensación y su efecto de negocio; el punto de no retorno se identifica junto con los pasos posteriores que deben completarse por recuperación.</li>
+        <li>Cada participante es idempotente y descarta duplicados mediante el identificador del evento.</li>
+        <li>El cambio local y el registro durable del mensaje se guardan en una transacción; el envío posterior admite reintentos y el consumidor controla duplicados.</li>
+        <li>El negocio acordó por escrito la ventana máxima de duración del proceso y el comportamiento visible durante ella.</li>
+        <li>El personal de operaciones dispone de una consulta del estado del proceso y de un procedimiento definido para los casos que superen la ventana.</li>
+      </ul>
+
+      <p data-reveal>Si el segundo criterio revela una compensación inexistente antes del punto de no retorno, el orden de la saga debe rediseñarse antes de implementarla.</p>
+      <p data-reveal><strong>Profundización conceptual.</strong> Una saga no convierte varias transacciones locales en una transacción distribuida. Su objetivo es coordinar cambios locales mediante eventos, estados y compensaciones de negocio. Una compensación no «deshace» necesariamente el efecto anterior: puede producir una acción nueva que lleve el proceso a un estado aceptable. Por eso, el diseño debe declarar explícitamente qué efectos son reversibles, cuáles son parciales y cuáles son irreversibles.</p>
+      <p data-reveal><strong>Ejercicio desarrollado.</strong> Aquí se aborda una de las dificultades reales de los procesos distribuidos: no todos los efectos pueden deshacerse. La práctica consiste en ordenar el proceso considerando la reversibilidad, identificar el punto de no retorno y diseñar compensaciones que representen acciones de negocio reales.</p>
+
+      <!-- Slider de pasos (catálogo), el mismo de 3.1. «Paso N:» no se muestra. Llamado literal del Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Reordene una saga según su reversibilidad</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada botón numerado para conocer su información.</p>
+      <div class="ova-tabs ova-tabs--pasos" data-reveal>
+        <p class="ova-tabs__situacion"><strong>Situación:</strong> Una reserva requiere bloquear cupo, registrar pago, emitir comprobante y enviar confirmación al pasajero. El pago puede devolverse, el comprobante requiere nota de crédito y el mensaje enviado no puede retirarse.</p>
+        <div class="ova-tabs__marco">
+          <div class="ova-tabs__nav">
+            <button class="ova-tabs__btn is-active"><span class="ova-tabs__num">1</span><span>Clasifique cada paso</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">2</span><span>Punto de no retorno</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">3</span><span>Retrase lo irreversible</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">4</span><span>Diseñe compensaciones reales</span></button>
+            <button class="ova-tabs__btn"><span class="ova-tabs__num">5</span><span>Añada correlación y estado</span></button>
+          </div>
+          <div class="ova-tabs__panels">
+            <div class="ova-tabs__panel is-active">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Clasifique cada paso</strong></h4>
+                  <p>El bloqueo de cupo es reversible; el pago, parcialmente reversible, porque una devolución es una operación nueva y puede tener costo; el comprobante solo se corrige con nota de crédito; la confirmación enviada es irreversible.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Punto de no retorno</strong></h4>
+                  <p>En este ejemplo, la emisión aceptada del comprobante es el punto a partir del cual se continúa con recuperación: el comprobante se conserva y cualquier corrección sigue el procedimiento autorizado.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Retrase lo irreversible</strong></h4>
+                  <p>Primero bloquee el cupo; luego registre o confirme el pago según el alcance y el resultado del proveedor, y verifique los datos necesarios antes de emitir el comprobante. El envío de confirmación es posterior e idempotente: si falla, se reintenta sin duplicar el aviso.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Diseñe compensaciones reales</strong></h4>
+                  <p>El cupo se compensa liberándolo, conservando su trazabilidad. Un correo entregado no se retira: una corrección se comunica con otro mensaje.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ova-tabs__panel">
+              <div class="ova-tabs__media">
+                <div>
+                  <h4><strong>Añada correlación y estado</strong></h4>
+                  <p>Correlacione el proceso con reservaId y registre cada estado y error. Esta es una secuencia didáctica; sus plazos tributarios deben validarse antes de aplicarla.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ova-tabs__pie">
+            <span class="ova-tabs__cuenta" aria-live="polite"></span>
+            <div class="ova-tabs__flechas">
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="-1" aria-label="Paso anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+              <button type="button" class="ova-tabs__flecha" data-ova-paso="1" aria-label="Paso siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Criterio de aceptación.</strong> La saga explicita compensaciones reales, identifica el punto de no retorno, evita suposiciones de reversión total y permite seguir el estado de cada proceso.</p>
+      <p data-reveal>El siguiente video presenta un caso de infraestructura de microservicios y permite relacionar servicios desplegables, escalamiento y operación. No sustituye el modelado DDD: sirve para conectar las decisiones de diseño con sus consecuencias de ejecución.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word, incrustado con el reproductor de Commons
+           (?embedplayer=yes; arquitecto, 2026-11-29, como gov-u03-aca). «Instrucción:» y «Leyenda:» no se muestran;
+           sin «Video N.»: el Word no lo numera. EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <!-- DISEÑO: el video de Commons es 1920×810 (21:9); con el marco 16:9 de la pieza dejaba bandas negras (diagramador, aprobado 2026-11-29) -->
+          <div class="ova-video__frame" style="position:relative; padding-top:42.1875%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:Wikimania_2023_-_Room_310_-_19_August_-_Lift_Wing._Wikimedia_Foundation%27s_machine_learning_model_serving_infrastructure.webm?embedplayer=yes" title="Lift Wing: Wikimedia Foundation's machine learning model serving infrastructure" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Wikimania 2023. (2023). <em>Lift Wing: Wikimedia Foundation's machine learning model serving infrastructure</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <p data-reveal><strong>Alternativa textual en español.</strong> Si una capacidad recibe una carga distinta de las demás, desplegarla y escalarla por separado puede ser una hipótesis útil. Para probarla, mida carga, latencia y recursos consumidos, y compare el costo de operación y monitoreo. Ese beneficio no define por sí solo un <em>bounded context</em>: sus términos, reglas y datos se justifican mediante el negocio. En el caso de la unidad, identifique una capacidad candidata y explique qué evidencia apoyaría mantenerla como módulo o desplegarla por separado.</p>
+      <p data-reveal><strong>Para reflexionar.</strong> ¿Qué evidencia operativa necesitaría para justificar que la separación en servicios produce un beneficio que el monolito modular no ofrece?</p>
+      <p data-reveal>Contraste la idea presentada con el caso de la unidad y registre una decisión, una condición de uso y un riesgo que deba verificarse antes de adoptarla.</p>
+
+      <!-- Pódcast · portada por defecto (catálogo). Título, conductor y llamado literales del Word. Audio: el .mp3 que
+           vincula el Word (`insumos/multimedia/01_pod_arquitecturaeingenieriadesoftware.mp3`), local, con Plyr de
+           assets/vendor; el enlace de Drive no se usa. «Transcripción:» del Word: ocho párrafos literales en el
+           desplegable de la pieza, con el rótulo base del catálogo. -->
+      <section class="ova-episodio" data-reveal>
+        <div class="ova-episodio__cabecera">
+          <div class="ova-episodio__portada"><iconify-icon icon="mdi:microphone-outline" aria-hidden="true"></iconify-icon></div>
+          <div><span class="ova-episodio__eyebrow">Pódcast</span><h3 class="ova-episodio__titulo">Cómo comprobar en operación que la consistencia funciona</h3><p class="ova-episodio__conductor">Con Universidad Andina del Cusco</p></div>
+        </div>
+        <p class="ova-llamado"><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el audio.</p>
+        <audio data-ova-plyr preload="metadata"><source src="assets/audio/01_pod_arquitecturaeingenieriadesoftware.mp3" type="audio/mpeg"></audio>
+        <details class="ova-episodio__transcripcion"><summary>Leer transcripción del pódcast</summary><div class="ova-episodio__texto">
+          <p>¿Cómo se comprueba, en operación, que la estrategia de consistencia funciona? Tres indicadores bastan y conviene instrumentarlos desde el primer despliegue.</p>
+          <p>Bienvenido al Pódcast de Posgrados de la Universidad Andina Virtual. Usted va a conocer tres indicadores y una advertencia sobre la conciliación. Veremos el tiempo de convergencia, los procesos atascados y la tasa de divergencia.</p>
+          <p>El primero es el tiempo de convergencia. Es la diferencia entre el momento en que ocurre un hecho y su reflejo en cada contexto consumidor. Se mide en el percentil noventa y cinco.</p>
+          <p>El segundo es la cantidad de procesos atascados. Son casos que iniciaron la saga y no alcanzaron un estado terminal dentro de la ventana. ¿Cuál es su valor esperado? Cero, y cualquier desviación debe generar alerta.</p>
+          <p>El tercero es la tasa de divergencia detectada por conciliación. Son las discrepancias que el proceso periódico encuentra entre los datos replicados y su fuente. El proceso de conciliación merece diseño explícito.</p>
+          <p>Debe declarar qué compara, con qué frecuencia y qué acción ejecuta ante cada hallazgo. La conciliación no debe convertirse en el mecanismo que sostiene la coherencia del sistema.</p>
+          <p>Si el negocio se acostumbra a que el conciliador lo arregla, existe un parche que oculta el síntoma. Su reto: compruebe si el sistema que usted conoce mide estos tres indicadores.</p>
+          <p>Esto fue el Pódcast de Posgrados de la Universidad Andina Virtual. Gracias por escucharnos.</p>
+        </div></details>
+      </section>
+
+      <p data-reveal>A continuación, se propone una práctica para aplicar lo trabajado en la unidad.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Póngase a prueba». Icono de la Nota del Word (destornillador).
+           EDITORIAL · el icono mdi concreto. Solo el párrafo que sigue al título va en el recuadro; el caso, la lista y
+           el cierre van fuera, como en gov-u01-irp. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>Aplique los criterios de propiedad de datos, fronteras de agregado y consistencia entre contextos para tomar una decisión de modelado. Esta práctica es formativa y no forma parte de ninguna actividad calificada.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El canal mayorista de Andes Travel opera así: una agencia internacional solicita un bloqueo de veinte asientos para un grupo, con una vigencia de setenta y dos horas; durante ese lapso los asientos no pueden venderse a otros clientes, la agencia puede confirmar total o parcialmente, y lo no confirmado se libera automáticamente al vencer el plazo. Contabilidad exige que el bloqueo no genere comprobante alguno y que la facturación se emita únicamente sobre lo confirmado. Postventa necesita conocer, ante un reclamo, qué asientos estuvieron bloqueados y cuándo se liberaron. Con esa información, determine:</p>
+
+      <!-- Lista numerada básica (catálogo); el número lo pone la pieza -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>A qué contexto pertenece el concepto de bloqueo y con qué argumento lingüístico lo sustenta.</li>
+        <li>Si el bloqueo debe vivir dentro del agregado que protege el cupo o constituir un agregado separado, y qué invariante justifica su respuesta.</li>
+        <li>Qué datos necesita replicar el contexto de Postventa y cuáles debe consultar en línea, considerando las obligaciones sobre datos personales.</li>
+        <li>Qué ocurre si el proceso de liberación automática falla y se ejecuta cuatro horas tarde, qué ventana acordaría con el negocio y qué procedimiento de conciliación diseñaría.</li>
+      </ol>
+
+      <p data-reveal>Contraste su respuesta con las tablas 5, 6 y 7 antes de continuar.</p>
+
+      <!-- Bloque destacado - fondo oscuro (catálogo), con su primer párrafo; el que sigue va fuera, como gov-u01-irp.
+           Icono de la Nota del Word (brújula). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--oscuro ova-destacados--marca" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:compass-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Transfiera lo aprendido</strong></h4>
+            <p>Suponga que, en lugar del operador turístico, su organización es una institución prestadora de servicios de salud del sur andino que debe modernizar su sistema de atención ambulatoria. Cambian el dominio, el regulador y la sensibilidad de los datos: la palabra «cita» significará una cosa para admisión, otra para la agenda del profesional y otra para facturación al asegurador; el historial clínico será un contexto con restricciones de acceso mucho más estrictas que cualquiera de Andes Travel; y la invariante «un profesional no puede tener dos pacientes en el mismo bloque horario» tendrá la misma naturaleza no negociable que el cupo del bus.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>No cambia el método: recoger el lenguaje, delimitar contextos, clasificar subdominios, trazar el mapa de relaciones, identificar invariantes verdaderas, diseñar agregados pequeños, derivar el esquema con propiedad declarada del dato, y resolver la consistencia entre contextos con sagas cuyas compensaciones estén clasificadas y cuyo punto de no retorno esté identificado. Ese método es, exactamente, lo que esta unidad le ha entregado.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Ordenar (catálogo). Llamado literal del Word. Los pasos van sin el «N.» del Word: la pieza los baraja y numera;
+           data-ova-order es su lugar en el Word. -->
+      <h3 class="ova-rotulo" data-reveal><strong>Pasos de la saga de una reserva</strong></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Ordene los elementos y después seleccione «Verificar orden».</p>
+      <ul class="ova-orden" data-reveal>
+        <li class="ova-orden__item" data-ova-order="3"><span class="ova-orden__num">1</span> Ventas registra el pago recibido y confirma la reserva.</li>
+        <li class="ova-orden__item" data-ova-order="1"><span class="ova-orden__num">2</span> Ventas registra la reserva en estado pendiente con la tarifa aplicada.</li>
+        <li class="ova-orden__item" data-ova-order="5"><span class="ova-orden__num">3</span> Operación de Servicios asigna el punto de recojo y agrega al pasajero a la lista de embarque.</li>
+        <li class="ova-orden__item" data-ova-order="2"><span class="ova-orden__num">4</span> Operación de Servicios compromete los asientos en la salida, verificando la capacidad.</li>
+        <li class="ova-orden__item" data-ova-order="4"><span class="ova-orden__num">5</span> Facturación genera el comprobante electrónico y lo encola para transmisión.</li>
+      </ul>
+      <button class="ova-btn ova-btn--primary" data-ova-orden-check><iconify-icon icon="mdi:check-bold"></iconify-icon> Verificar orden</button>
+
+<!-- ova:extras -->
+<style>
+  /* andina/gov-u02-ddd · tema 3. No toca el motor ni la piel. Igual que gov-u01-irp tema3. */
+  /* 1. Figura del diseñador deslizable en celular a 860 px (hasta KIT-022 #4). */
+  .ova-figura--desliza { position: relative; }
+  .ova-figura--desliza .ova-figura__hero img { width: 100%; max-width: 100%; }
+  .ova-figura--desliza .ova-indicio { --ova-indicio-fondo-pieza: var(--bg-app); }
+  @media (max-width: 720px) {
+    .ova-figura--desliza .ova-figura__hero { overflow-x: auto; }
+    .ova-figura--desliza .ova-figura__hero img { width: 860px; min-width: 860px; max-width: none; height: auto; }
+  }
+  /* 2. Nota y Fuente de las tablas sin cursiva (cliente, 2026-11-23; KIT-022 #9). */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* 3. Bloque destacado - simple («Idea clave») en celular: una sola columna. Fallo del catálogo (la regla móvil de
+     .ova-destacado pisa a --sin-icono y el texto caía en la columna de 36 px), pendiente de REQ KIT-*; revisión del
+     diagramador, aprobada 2026-11-29. */
+  @media (max-width: 720px) { .ova-destacado.ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
+  /* Lupa de la ilustración colgada de la esquina en el celular, igual que en gov-u01-irp y en la introducción. Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>
